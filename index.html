@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="En avant !">
+<meta name="theme-color" content="#2563EB">
+<title>En avant ! — Francese A1→C2</title>
+<style>
+:root{
+  --orange:#2563EB; --orange-dark:#1D4FD8; --orange-soft:#EAF0FE;
+  --ink:#26303B; --ink-soft:#5B6773; --line:#E8E4DE; --bg:#FAF7F2; --card:#FFFFFF;
+  --green:#2FA36B; --green-soft:#E7F6EE; --red:#E14B4B; --red-soft:#FCEAEA;
+  --blue:#2D7DD2; --gold:#F5A623;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+#app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen{flex:1;display:flex;flex-direction:column;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.brand span{color:var(--orange)}
+.chips{display:flex;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px 11px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px}
+.chip .ico{font-size:14px}
+/* ---------- home ---------- */
+.scroll{flex:1;overflow-y:auto;padding:4px 18px 30px;-webkit-overflow-scrolling:touch}
+.hero{background:linear-gradient(135deg,var(--orange),#5B8DEF);border-radius:20px;color:#fff;padding:18px 18px 16px;margin-bottom:18px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
+.hero h2{font-size:17px;font-weight:800;margin-bottom:4px}
+.hero p{font-size:13.5px;opacity:.95;line-height:1.45}
+.hero .cta{margin-top:12px;display:inline-block;background:#fff;color:var(--orange-dark);font-weight:800;font-size:14px;border-radius:12px;padding:9px 16px}
+.lvlhead{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 10px}
+.lvlhead h3{font-size:15px;font-weight:800}
+.lvlhead .pct{font-size:12.5px;color:var(--ink-soft);font-weight:700}
+.lvltag{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;border-radius:8px;color:#fff;font-size:12.5px;font-weight:800;padding:0 7px;margin-right:8px}
+.units{display:flex;flex-direction:column;gap:10px}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:transform .08s}
+.unit:active{transform:scale(.985)}
+.unit .em{font-size:26px;width:46px;height:46px;border-radius:14px;background:var(--orange-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.unit .tt{flex:1;min-width:0}
+.unit .tt b{font-size:15px;display:block;margin-bottom:3px}
+.unit .tt small{font-size:12px;color:var(--ink-soft)}
+.ring{width:38px;height:38px;flex-shrink:0}
+/* ---------- unit view ---------- */
+.back{display:flex;align-items:center;gap:6px;color:var(--orange-dark);font-weight:800;font-size:15px;padding:14px 18px 4px;cursor:pointer;width:fit-content}
+.uhead{padding:8px 18px 4px}
+.uhead h2{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.uhead p{color:var(--ink-soft);font-size:13.5px;margin-top:3px}
+.gcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:14px;margin:14px 0}
+.gcard h4{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--gold);margin-bottom:6px}
+.gcard b.title{font-size:15px;display:block;margin-bottom:6px}
+.gcard .body{font-size:14px;line-height:1.6;color:#3a4550;-webkit-user-select:text;user-select:text}
+.lessons{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.lesson:active{transform:scale(.985)}
+.lesson .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.lesson .tt{flex:1}
+.lesson .tt b{font-size:15px;display:block}
+.lesson .tt small{font-size:12px;color:var(--ink-soft)}
+.badge{font-size:11.5px;font-weight:800;border-radius:8px;padding:4px 8px}
+.badge.done{background:var(--green-soft);color:var(--green)}
+.badge.todo{background:var(--orange-soft);color:var(--orange-dark)}
+/* ---------- player ---------- */
+.pbarwrap{display:flex;align-items:center;gap:12px;padding:14px 18px 6px}
+.pquit{font-size:22px;color:var(--ink-soft);cursor:pointer;line-height:1}
+.pbar{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--orange);border-radius:6px;transition:width .3s ease}
+.parea{flex:1;overflow-y:auto;padding:10px 18px 140px;-webkit-overflow-scrolling:touch}
+.ptype{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--orange-dark);margin:8px 0 6px}
+.pq{font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-.2px;margin-bottom:4px;-webkit-user-select:text;user-select:text}
+.psub{font-size:13.5px;color:var(--ink-soft);margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;font-size:16px;font-weight:600;cursor:pointer;transition:border-color .12s}
+.opt:active{border-color:#cfc9c0}
+.opt.sel{border-color:var(--blue);background:#EFF6FD}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.ko{border-color:var(--red);background:var(--red-soft)}
+.opt.dim{opacity:.55}
+/* word order */
+.slots{min-height:52px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:6px 2px 10px;margin:8px 0 16px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.wchip{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 13px;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.wchip.ghost{opacity:.25;pointer-events:none}
+.wchip.inslot{background:var(--orange-soft);border-color:#BFD3F8}
+/* typing */
+.tinput{width:100%;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;font-size:17px;font-family:inherit;color:var(--ink);outline:none;-webkit-user-select:text;user-select:text}
+.tinput:focus{border-color:var(--blue)}
+.accents{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;font-weight:700;cursor:pointer}
+/* grammar intro card in player */
+.gintro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:10px}
+.gintro h3{font-size:18px;font-weight:800;margin-bottom:10px}
+.gintro .body{font-size:15px;line-height:1.65;color:#3a4550;-webkit-user-select:text;user-select:text}
+/* footer / feedback */
+.foot{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 75%,transparent)}
+.btn{width:100%;border:none;border-radius:16px;padding:16px;font-size:16.5px;font-weight:800;font-family:inherit;cursor:pointer;color:#fff;background:var(--orange);box-shadow:0 4px 14px rgba(37,99,235,.35)}
+.btn:disabled{background:#D8D2CA;box-shadow:none;color:#fff}
+.btn.green{background:var(--green);box-shadow:0 4px 14px rgba(47,163,107,.3)}
+.btn.hollow{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.fb{border-radius:16px;padding:13px 15px;margin-bottom:12px;font-size:15px;font-weight:700;display:none}
+.fb.show{display:block;animation:fadeIn .2s ease}
+.fb.ok{background:var(--green-soft);color:var(--green)}
+.fb.ko{background:var(--red-soft);color:var(--red)}
+.fb small{display:block;font-weight:600;margin-top:4px;font-size:13.5px;color:inherit;opacity:.9;-webkit-user-select:text;user-select:text}
+/* results */
+.rescreen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center}
+.resbig{font-size:64px;margin-bottom:8px}
+.rescreen h2{font-size:24px;font-weight:800;margin-bottom:8px}
+.rescreen p{color:var(--ink-soft);font-size:15px;margin-bottom:6px}
+.resstats{display:flex;gap:12px;margin:22px 0}
+.rstat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;min-width:92px}
+.rstat b{display:block;font-size:22px}
+.rstat small{font-size:12px;color:var(--ink-soft);font-weight:700}
+.reviewbar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;margin:16px 0 4px;cursor:pointer}
+.reviewbar .ic{width:42px;height:42px;border-radius:12px;background:var(--red-soft);display:flex;align-items:center;justify-content:center;font-size:20px}
+.reviewbar b{font-size:15px;display:block}
+.reviewbar small{font-size:12px;color:var(--ink-soft)}
+.empty{text-align:center;color:var(--ink-soft);padding:40px 20px;font-size:14.5px;line-height:1.6}
+/* percorso vincolato + schede didattiche */
+.unit.locked,.lesson.locked{opacity:.5}
+.lockic{width:38px;height:38px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.titem{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:16px;-webkit-user-select:text;user-select:text}
+.titem:last-child{border-bottom:none}
+.titem b{color:var(--ink)}
+.titem span{color:var(--ink-soft);text-align:right;font-size:14.5px}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:85%;text-align:center}
+#toast.show{opacity:1}
+/* conversazioni */
+.chat{display:flex;flex-direction:column;gap:8px;margin:8px 0 14px}
+.bub{max-width:86%;padding:11px 14px;border-radius:16px;font-size:15.5px;line-height:1.45;-webkit-user-select:text;user-select:text}
+.bub.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bub.you{align-self:flex-end;background:var(--orange-soft);border:1px solid #BFD3F8;border-bottom-right-radius:6px}
+.bub.cur{border-color:var(--blue);box-shadow:0 2px 8px rgba(45,125,210,.12);animation:fadeIn .25s ease}
+.bub small{display:block;color:var(--ink-soft);font-size:12.5px;margin-top:5px}
+/* audio e pronuncia */
+.spkrow{margin:6px 0 2px}
+.spk{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.spk:active{border-color:var(--orange)}
+.bigspk{width:92px;height:92px;border-radius:26px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;margin:14px auto 6px;cursor:pointer;box-shadow:0 6px 18px rgba(37,99,235,.35)}
+.bigspk:active{transform:scale(.95)}
+.titem{cursor:pointer}
+.titem i.hint{display:block;font-size:12px;color:var(--gold);font-style:normal;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// En avant ! — banca contenuti francese (parte A: A1, A2, B1)
+// vocab: [francese, italiano, pronuncia semplificata] — phrases: [francese con *parola chiave*, italiano]
+const DB_A = [
+{id:"A1", name:"Principiante", desc:"Le basi assolute: presentarsi, famiglia, numeri, cibo, casa e città — con la pronuncia di ogni parola.", units:[
+{id:"a1u1", title:"Salutations et présentations", emoji:"👋",
+ grammar:{title:"ÊTRE, i pronomi e la pronuncia base", body:"Pronomi soggetto (sempre obbligatori!): <b>je, tu, il/elle, nous, vous, ils/elles</b>.<br><br><b>Être</b> (essere): <i>je suis, tu es, il est, nous sommes, vous êtes, ils sont</i>.<br><br><b>Regole d'oro di pronuncia:</b><br>• le consonanti finali di solito NON si pronunciano: <i>salut</i> → «salù»<br>• l'accento cade sempre sull'ultima sillaba<br>• <b>ou</b> = «u» italiana, <b>u</b> = «ü» (labbra a «u», lingua a «i»)<br>• <b>liaison</b>: vous êtes → «vu-zèt».<br><br>Tocca ogni parola per sentirla! 🔊"},
+ vocab:[["bonjour","buongiorno","bon-jùr"],["bonsoir","buonasera","bon-suàr"],["salut","ciao","sa-lù"],["au revoir","arrivederci","o-rë-vuàr"],["à bientôt","a presto","a bien-tó"],["s'il vous plaît","per favore","sil-vu-plè"],["merci","grazie","mer-sì"],["de rien","prego","dë-rièn"],["pardon","scusi / scusa","par-dón"],["enchanté","piacere (di conoscerla)","an-scian-té"],["monsieur","signore","më-siö"],["madame","signora","ma-dàm"]],
+ phrases:[["Bonjour, comment *allez*-vous ?","Buongiorno, come sta?"],["Je *m'appelle* Salvatore.","Mi chiamo Salvatore."],["Je *suis* italien.","Sono italiano."],["D'où *venez*-vous ?","Da dove viene?"],["Je *parle* un peu français.","Parlo un po' di francese."],["Comment tu *t'appelles* ?","Come ti chiami?"],["Elle *est* mon amie.","Lei è la mia amica."],["Très *bien*, merci. Et vous ?","Molto bene, grazie. E lei?"]]},
+{id:"a1u2", title:"La famille", emoji:"👨‍👩‍👧",
+ grammar:{title:"Articoli, AVOIR e i possessivi", body:"Articoli: <b>le, la, les</b> (det.) — <b>un, une, des</b> (indet.). Davanti a vocale: <b>l'</b> (<i>l'ami</i>).<br><br><b>Avoir</b> (avere): <i>j'ai, tu as, il a, nous avons, vous avez, ils ont</i>.<br><br>Possessivi: <b>mon/ma/mes, ton/ta/tes, son/sa/ses, notre, votre, leur</b>.<br><br><b>Pronuncia:</b> <i>fils</i> (figlio) = «fis» (la L non si sente!); <i>fille</i> (figlia) = «fij»; <i>femme</i> = «fam»."},
+ vocab:[["la mère","la madre","mer"],["le père","il padre","per"],["le frère","il fratello","frer"],["la sœur","la sorella","sör"],["le fils","il figlio","fis"],["la fille","la figlia","fij"],["le grand-père","il nonno","gran-pèr"],["la grand-mère","la nonna","gran-mèr"],["l'oncle","lo zio","onkl"],["la tante","la zia","tant"],["le mari","il marito","ma-rì"],["la femme","la moglie / la donna","fam"]],
+ phrases:[["Ma mère *s'appelle* Anna.","Mia madre si chiama Anna."],["J'*ai* deux frères.","Ho due fratelli."],["Ma grand-mère *habite* à Naples.","Mia nonna vive a Napoli."],["Tu *as* des enfants ?","Hai figli?"],["Son père *est* médecin.","Suo padre è medico."],["Notre famille est très *grande*.","La nostra famiglia è molto grande."],["Le fils de ma tante est mon *cousin*.","Il figlio di mia zia è mio cugino."],["Ma femme *travaille* à Paris.","Mia moglie lavora a Parigi."]]},
+{id:"a1u3", title:"Nombres, jours et heures", emoji:"🕐",
+ grammar:{title:"Numeri, ora e suoni nasali", body:"Numeri: <b>un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix</b>… <b>vingt, trente, cent</b>.<br><br>L'ora: <b>Il est</b> trois heures = Sono le tre. <i>Quelle heure est-il ?</i><br><br>Giorni: <b>lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche</b>.<br><br><b>Suoni nasali</b> (aria dal naso, la N non si pronuncia): <i>un</i> «œn», <i>vingt</i> «vén», <i>cent</i> «san», <i>demain</i> «dë-mén»."},
+ vocab:[["un","uno","œn (nasale)"],["deux","due","dö"],["trois","tre","truà"],["dix","dieci","dis"],["vingt","venti","vén (nasale)"],["cent","cento","san (nasale)"],["lundi","lunedì","lœn-dì"],["vendredi","venerdì","van-drë-dì"],["dimanche","domenica","di-mànsc"],["aujourd'hui","oggi","o-jur-duì"],["demain","domani","dë-mén"],["hier","ieri","ièr"]],
+ phrases:[["Quelle *heure* est-il ?","Che ora è?"],["Il *est* trois heures de l'après-midi.","Sono le tre del pomeriggio."],["Aujourd'hui, c'est *mardi*.","Oggi è martedì."],["Demain, j'*ai* cours de français.","Domani ho lezione di francese."],["La semaine a *sept* jours.","La settimana ha sette giorni."],["Le train *part* à neuf heures.","Il treno parte alle nove."],["Mon anniversaire est en *mai*.","Il mio compleanno è a maggio."],["Je travaille du lundi au *vendredi*.","Lavoro dal lunedì al venerdì."]]},
+{id:"a1u4", title:"La nourriture", emoji:"🥐",
+ grammar:{title:"Partitivi e AIMER", body:"Il partitivo (di + articolo, obbligatorio!): <b>du, de la, de l', des</b>. <i>Je mange du pain</i> = Mangio (del) pane.<br><br>Con <b>aimer</b> (amare/piacere) si usa l'articolo determinativo: <i>J'aime le fromage</i> = Mi piace il formaggio.<br><br>Per ordinare: <b>Je voudrais</b>… (vorrei), <i>L'addition, s'il vous plaît</i> = Il conto, per favore.<br><br><b>Pronuncia:</b> <i>pain</i> «pén», <i>poisson</i> «pua-sòn», <i>œuf</i> «öf»."},
+ vocab:[["l'eau","l'acqua","o"],["le pain","il pane","pén (nasale)"],["le vin","il vino","vén (nasale)"],["la viande","la carne","viànd"],["le poisson","il pesce","pua-sòn"],["les légumes","le verdure","le-gùm"],["le fromage","il formaggio","fro-màj"],["le petit déjeuner","la colazione","pëtì de-jö-né"],["le déjeuner","il pranzo","de-jö-né"],["le dîner","la cena","di-né"],["le riz","il riso","ri"],["la pomme","la mela","pom"]],
+ phrases:[["J'*aime* beaucoup le fromage.","Mi piace molto il formaggio."],["Qu'est-ce que tu *veux* manger ?","Cosa vuoi mangiare?"],["L'addition, s'il vous *plaît*.","Il conto, per favore."],["Je *voudrais* un café au lait.","Vorrei un caffè macchiato."],["Le poisson est très *bon*.","Il pesce è buonissimo."],["Je ne mange pas de *viande*.","Non mangio carne."],["Vous avez une table pour *deux* ?","Avete un tavolo per due?"],["Comme dessert, une *glace*.","Come dolce, un gelato."]]},
+{id:"a1u5", title:"La maison", emoji:"🏠",
+ grammar:{title:"IL Y A e le preposizioni", body:"<b>Il y a</b> = c'è / ci sono (invariabile): <i>Il y a un canapé</i>, <i>Il y a deux chambres</i>.<br><br>Preposizioni di luogo: <b>dans</b> (in/dentro), <b>sur</b> (su), <b>sous</b> (sotto), <b>à côté de</b> (accanto a), <b>au fond</b> (in fondo).<br><br><b>C'est</b> + nome (<i>C'est ma maison</i>) vs <b>il est</b> + aggettivo.<br><br><b>Pronuncia:</b> <i>fenêtre</i> «fë-nètr», <i>chambre</i> «sciàmbr» — CH francese = «sc» di scena."},
+ vocab:[["la maison","la casa","me-zòn"],["l'appartement","l'appartamento","a-par-të-màn"],["la cuisine","la cucina","kui-zìn"],["la salle de bains","il bagno","sal-dë-bén"],["la chambre","la camera da letto","sciàmbr"],["le salon","il salotto","sa-lòn"],["la table","il tavolo","tabl"],["la chaise","la sedia","scèz"],["le lit","il letto","li"],["la fenêtre","la finestra","fë-nètr"],["la porte","la porta","port"],["la clé","la chiave","klé"]],
+ phrases:[["Mon appartement *a* trois pièces.","Il mio appartamento ha tre stanze."],["La salle de bains est au *fond*.","Il bagno è in fondo."],["Il y *a* un canapé dans le salon.","C'è un divano nel salotto."],["Où sont les *clés* ?","Dove sono le chiavi?"],["La cuisine est très *lumineuse*.","La cucina è molto luminosa."],["J'habite au troisième *étage*.","Abito al terzo piano."],["*Ouvre* la fenêtre, s'il te plaît.","Apri la finestra, per favore."],["Le lit est dans la *chambre*.","Il letto è nella camera da letto."]]},
+{id:"a1u6", title:"La ville", emoji:"🏙️",
+ grammar:{title:"ALLER e le direzioni", body:"<b>Aller</b> (andare): <i>je vais, tu vas, il va, nous allons, vous allez, ils vont</i>.<br><br>Con <b>à</b>: à + le = <b>au</b> (<i>Je vais au marché</i>), à + les = <b>aux</b>.<br><br>Direzioni: <b>à droite</b> (a destra), <b>à gauche</b> (a sinistra), <b>tout droit</b> (dritto), <b>près</b> (vicino), <b>loin</b> (lontano).<br><br><b>Pronuncia:</b> <i>rue</i> «rü» (u francese!) vs <i>roue</i> «ru» (= ruota): la differenza u/ou cambia il significato!"},
+ vocab:[["la rue","la strada","rü"],["la place","la piazza","plas"],["la gare","la stazione","gar"],["le marché","il mercato","mar-scé"],["le magasin","il negozio","ma-ga-zén"],["la banque","la banca","bank"],["l'église","la chiesa","e-glìz"],["le musée","il museo","mü-zé"],["à droite","a destra","a druàt"],["à gauche","a sinistra","a gosc"],["près","vicino","prè"],["loin","lontano","luén"]],
+ phrases:[["Où *est* la gare, s'il vous plaît ?","Dov'è la stazione, per favore?"],["Continuez tout *droit*.","Continui sempre dritto."],["Le musée est à *droite*.","Il museo è a destra."],["Je *vais* au marché acheter des fruits.","Vado al mercato a comprare frutta."],["La place est très *près* d'ici.","La piazza è molto vicina a qui."],["Il y a une banque par *ici* ?","C'è una banca da queste parti?"],["Tournez à *gauche* au coin de la rue.","Giri a sinistra all'angolo."],["Le centre est *loin* de l'hôtel.","Il centro è lontano dall'hotel."]]}
+]},
+{id:"A2", name:"Elementare", desc:"Viaggi, acquisti, lavoro, salute, tempo libero e il passé composé.", units:[
+{id:"a2u1", title:"En voyage", emoji:"✈️",
+ grammar:{title:"Il futuro con ALLER + infinito", body:"Futuro prossimo: <b>aller + infinito</b>. <i>Je vais voyager en France</i> = Viaggerò in Francia.<br><br>Verbi utili: <b>réserver</b> (prenotare), <b>partir</b> (partire: <i>je pars</i>), <b>arriver</b>, <b>rentrer</b> (tornare).<br><br><i>Le vol part à dix heures</i> = Il volo parte alle dieci.<br><br><b>Pronuncia:</b> <i>vol</i> «vol», <i>billet</i> «bi-iè» (LL+et = «iè»)."},
+ vocab:[["le voyage","il viaggio","vua-iàj"],["l'avion","l'aereo","a-viòn"],["le train","il treno","trén"],["le billet","il biglietto","bi-iè"],["la valise","la valigia","va-lìz"],["l'hôtel","l'hotel","o-tèl"],["la chambre","la camera","sciàmbr"],["la réservation","la prenotazione","re-zer-va-siòn"],["l'aéroport","l'aeroporto","a-e-ro-pòr"],["le passeport","il passaporto","pas-pòr"],["la plage","la spiaggia","plaj"],["les bagages","i bagagli","ba-gàj"]],
+ phrases:[["Je *vais* voyager à Lyon en juin.","Viaggerò a Lione a giugno."],["J'ai *réservé* une chambre double.","Ho prenotato una camera doppia."],["À quelle heure *part* le train ?","A che ora parte il treno?"],["Ma valise *pèse* vingt kilos.","La mia valigia pesa venti chili."],["Je voudrais un billet aller-*retour*.","Vorrei un biglietto andata e ritorno."],["Le vol arrive en *retard*.","Il volo arriva in ritardo."],["Où puis-je *enregistrer* mes bagages ?","Dove posso fare il check-in dei bagagli?"],["Nous allons passer une semaine à la *plage*.","Passeremo una settimana in spiaggia."]]},
+{id:"a2u2", title:"Les achats", emoji:"🛍️",
+ grammar:{title:"Dimostrativi e comparativi", body:"Dimostrativi: <b>ce</b> (m.), <b>cet</b> (m. + vocale), <b>cette</b> (f.), <b>ces</b> (pl.).<br><br>Comparativi: <b>plus... que</b> (più... di), <b>moins... que</b>, <b>aussi... que</b>.<br><br><i>Cette chemise est moins chère que celle-là</i> = Questa camicia è meno cara di quella.<br><br><b>Pronuncia:</b> <i>argent</i> «ar-jàn»; la G davanti a e/i = «j» francese (come in «garage»)."},
+ vocab:[["les vêtements","i vestiti","vet-màn"],["la chemise","la camicia","scë-mìz"],["le pantalon","i pantaloni","pan-ta-lòn"],["les chaussures","le scarpe","scio-sùr"],["la taille","la taglia","tai"],["le prix","il prezzo","prì"],["pas cher","economico","pa scer"],["cher","caro","scer"],["les soldes","i saldi","sold"],["l'argent","i soldi","ar-jàn"],["la carte","la carta (di credito)","kart"],["le cadeau","il regalo","ka-dó"]],
+ phrases:[["Combien *coûte* cette chemise ?","Quanto costa questa camicia?"],["Je peux *payer* par carte ?","Posso pagare con la carta?"],["Vous avez une taille plus *grande* ?","Ha una taglia più grande?"],["Ces chaussures sont trop *chères*.","Queste scarpe sono troppo care."],["Je le *prends*.","Lo prendo."],["Je regarde *seulement*, merci.","Sto solo guardando, grazie."],["Il y a des *soldes* en janvier.","Ci sono i saldi a gennaio."],["Je cherche un cadeau pour ma *sœur*.","Cerco un regalo per mia sorella."]]},
+{id:"a2u3", title:"Le travail", emoji:"💼",
+ grammar:{title:"Verbi irregolari al presente", body:"I quattro grandi irregolari:<br><b>faire</b> (fare): <i>je fais, nous faisons, ils font</i><br><b>pouvoir</b> (potere): <i>je peux, nous pouvons, ils peuvent</i><br><b>devoir</b> (dovere): <i>je dois, nous devons, ils doivent</i><br><b>prendre</b> (prendere): <i>je prends, nous prenons, ils prennent</i>.<br><br><i>Qu'est-ce que vous faites dans la vie ?</i> = Che lavoro fa?"},
+ vocab:[["le travail","il lavoro","tra-vài"],["l'entreprise","l'azienda","an-trë-prìz"],["le bureau","l'ufficio","bü-ró"],["le chef","il capo","scef"],["le collègue","il collega","ko-lèg"],["la réunion","la riunione","re-ü-niòn"],["le salaire","lo stipendio","sa-lèr"],["l'horaire","l'orario","o-rèr"],["le médecin","il medico","med-sén"],["le professeur","il professore","pro-fe-sör"],["l'avocat","l'avvocato","a-vo-kà"],["l'ingénieur","l'ingegnere","én-je-niör"]],
+ phrases:[["Je *travaille* dans une entreprise italienne.","Lavoro in un'azienda italiana."],["La réunion *commence* à dix heures.","La riunione inizia alle dieci."],["Mon chef *veut* te parler.","Il mio capo vuole parlarti."],["Je ne *peux* pas partir avant six heures.","Non posso uscire prima delle sei."],["Qu'est-ce que vous *faites* dans la vie ?","Che lavoro fa?"],["J'ai un horaire *flexible*.","Ho un orario flessibile."],["Mon collègue *gagne* un bon salaire.","Il mio collega guadagna un buono stipendio."],["Je *prends* le métro pour aller au bureau.","Prendo la metro per andare in ufficio."]]},
+{id:"a2u4", title:"La santé", emoji:"🩺",
+ grammar:{title:"AVOIR MAL À e IL FAUT", body:"<b>Avoir mal à</b> + parte del corpo: <i>J'ai mal à la tête</i> = Ho mal di testa; <i>J'ai mal au ventre</i> (à+le=au).<br><br><b>Il faut</b> + infinito = bisogna: <i>Il faut te reposer</i> = Devi riposarti.<br><br><i>J'ai de la fièvre</i> = Ho la febbre. <i>Je suis enrhumé</i> = Sono raffreddato.<br><br><b>Pronuncia:</b> <i>rhume</i> «rüm», <i>ordonnance</i> «or-do-nàns»."},
+ vocab:[["la tête","la testa","tet"],["le ventre","la pancia","vantr"],["la gorge","la gola","gorj"],["la fièvre","la febbre","fièvr"],["la douleur","il dolore","du-lör"],["la grippe","l'influenza","grip"],["le rhume","il raffreddore","rüm"],["la pharmacie","la farmacia","far-ma-sì"],["le comprimé","la compressa","kon-pri-mé"],["le rendez-vous","l'appuntamento","ran-de-vù"],["l'hôpital","l'ospedale","o-pi-tàl"],["l'ordonnance","la ricetta medica","or-do-nàns"]],
+ phrases:[["J'ai très mal à la *tête*.","Ho molto mal di testa."],["J'ai de la *fièvre* depuis hier.","Ho la febbre da ieri."],["Il faut te *reposer* quelques jours.","Devi riposare qualche giorno."],["J'ai besoin d'un rendez-vous chez le *médecin*.","Ho bisogno di un appuntamento dal medico."],["Où est la pharmacie de *garde* ?","Dov'è la farmacia di turno?"],["Prenez ce comprimé deux fois par *jour*.","Prenda questa compressa due volte al giorno."],["Je me *sens* beaucoup mieux.","Mi sento molto meglio."],["Le médecin m'a donné une *ordonnance*.","Il medico mi ha dato una ricetta."]]},
+{id:"a2u5", title:"Les loisirs", emoji:"⚽",
+ grammar:{title:"Riflessivi, JOUER e la frequenza", body:"Riflessivi: <b>se lever</b> (alzarsi) → <i>je me lève, tu te lèves, il se lève…</i><br><br><b>Jouer à</b> + sport (<i>jouer au foot</i>), <b>jouer de</b> + strumento (<i>jouer du piano</i>).<br><br>Frequenza: <b>toujours</b> (sempre), <b>souvent</b> (spesso), <b>parfois</b> (a volte), <b>ne… jamais</b> (mai).<br><br><i>Je ne regarde jamais la télé</i> — la negazione è in due pezzi: <b>ne … pas/jamais</b>."},
+ vocab:[["le sport","lo sport","spor"],["le football","il calcio","fut-bòl"],["le film","il film","film"],["la musique","la musica","mü-zìk"],["le livre","il libro","livr"],["la fête","la festa","fet"],["la salle de sport","la palestra","sal-dë-spòr"],["la piscine","la piscina","pi-sìn"],["le match","la partita","match"],["l'entrée","il biglietto d'ingresso","an-tré"],["souvent","spesso","su-vàn"],["jamais","mai","ja-mè"]],
+ phrases:[["Le samedi, je *joue* au football.","Il sabato gioco a calcio."],["J'aime *lire* avant de dormir.","Mi piace leggere prima di dormire."],["Tu veux aller au *cinéma* ce soir ?","Vuoi andare al cinema stasera?"],["Je *vais* à la salle de sport le matin.","Vado in palestra la mattina."],["Je ne regarde *jamais* la télévision.","Non guardo mai la televisione."],["Nous avons acheté les *entrées* pour le concert.","Abbiamo comprato i biglietti per il concerto."],["Je me *lève* tard le dimanche.","Mi alzo tardi la domenica."],["Parfois on se *retrouve* pour boire un verre.","A volte ci vediamo per bere qualcosa."]]},
+{id:"a2u6", title:"Parler du passé", emoji:"⏳",
+ grammar:{title:"Il passé composé", body:"<b>Passé composé</b> = avoir/être + participio.<br><br>Con <b>avoir</b> (maggioranza): <i>J'ai mangé, tu as fini, il a vu</i>.<br>Con <b>être</b> (movimento e riflessivi, participio accordato!): <i>Je suis allé(e), elle est partie, nous nous sommes levés</i>.<br><br>Participi irregolari chiave: <b>eu</b> (avoir), <b>été</b> (être), <b>fait</b> (faire), <b>pris</b> (prendre), <b>vu</b> (voir), <b>venu</b> (venir), <b>né</b> (naître)."},
+ vocab:[["hier","ieri","ièr"],["hier soir","ieri sera","ièr suàr"],["la semaine dernière","la settimana scorsa","sëmèn der-nièr"],["l'année dernière","l'anno scorso","a-né der-nièr"],["il y a deux jours","due giorni fa","il-i-a dö jur"],["déjà","già","de-jà"],["pas encore","non ancora","pa-zan-kòr"],["naître","nascere","netr"],["connaître","conoscere","ko-nètr"],["commencer","iniziare","ko-man-sé"],["finir","finire","fi-nìr"],["trouver","trovare","tru-vé"]],
+ phrases:[["Hier, je *suis* allé au marché avec ma mère.","Ieri sono andato al mercato con mia madre."],["Tu as déjà *été* au Canada ?","Sei mai stato in Canada?"],["L'année dernière, nous avons *voyagé* au Maroc.","L'anno scorso abbiamo viaggiato in Marocco."],["Hier soir, j'ai *vu* un très bon film.","Ieri sera ho visto un film molto bello."],["Je n'ai pas encore *fini* le livre.","Non ho ancora finito il libro."],["Je suis *né* en mille neuf cent quatre-vingt-dix.","Sono nato nel millenovecentonovanta."],["Qu'est-ce que tu as *fait* ce week-end ?","Cosa hai fatto questo fine settimana?"],["J'ai *connu* ma femme à l'université.","Ho conosciuto mia moglie all'università."]]}
+]},
+{id:"B1", name:"Intermedio", desc:"Emozioni, tecnologia, ambiente, progetti, congiuntivo e mondo francofono.", units:[
+{id:"b1u1", title:"Émotions et relations", emoji:"❤️",
+ grammar:{title:"Imparfait vs passé composé", body:"L'<b>imparfait</b> (radice di «nous» + <i>-ais, -ais, -ait, -ions, -iez, -aient</i>) descrive sfondi e abitudini: <i>Quand j'étais petit, j'habitais à Rome</i>.<br><br>Il <b>passé composé</b> racconta eventi puntuali: <i>Un jour, j'ai rencontré Marie</i>.<br><br>Unico irregolare: <b>être → j'étais</b>.<br><br><i>Pendant que nous dînions, mon frère est arrivé</i> = Mentre cenavamo, arrivò mio fratello."},
+ vocab:[["l'amitié","l'amicizia","a-mi-tié"],["l'amour","l'amore","a-mùr"],["le couple","la coppia","kupl"],["le mariage","il matrimonio","ma-riàj"],["tomber amoureux","innamorarsi","ton-bé a-mu-rö"],["se disputer","litigare","së dis-pü-té"],["la confiance","la fiducia","kon-fiàns"],["jaloux","geloso","ja-lù"],["heureux","felice","ö-rö"],["triste","triste","trist"],["fâché","arrabbiato","fa-scé"],["fier","orgoglioso","fier"]],
+ phrases:[["Quand j'étais jeune, j'*habitais* à Lyon.","Quando ero giovane, vivevo a Lione."],["Ils sont *tombés* amoureux au premier regard.","Si innamorarono a prima vista."],["J'étais très *nerveux* avant le mariage.","Ero molto nervoso prima del matrimonio."],["Pendant que nous dînions, mon frère est *arrivé*.","Mentre cenavamo, arrivò mio fratello."],["La confiance est la *base* de l'amitié.","La fiducia è la base dell'amicizia."],["Avant, on se *disputait* beaucoup.","Prima litigavamo molto."],["Je suis très *fier* de toi.","Sono molto orgoglioso di te."],["Ne sois pas *triste*.","Non essere triste."]]},
+{id:"b1u2", title:"Médias et technologie", emoji:"📱",
+ grammar:{title:"I pronomi complemento, Y e EN", body:"Diretti: <b>le, la, les</b> — indiretti: <b>lui, leur</b>. Prima del verbo: <i>Je le vois</i>, <i>Je lui parle</i>.<br><br><b>Y</b> sostituisce un luogo: <i>J'y vais</i> = Ci vado.<br><b>En</b> sostituisce de + cosa: <i>J'en ai deux</i> = Ne ho due.<br><br><i>Le mail ? Je l'ai envoyé</i> = L'email? L'ho inviata."},
+ vocab:[["le portable","il cellulare","por-tàbl"],["l'ordinateur","il computer","or-di-na-tör"],["l'écran","lo schermo","e-kràn"],["le mail","l'email","mel"],["le réseau","la rete","re-zó"],["le fichier","il file","fi-scié"],["télécharger","scaricare","te-le-sciar-jé"],["envoyer","inviare","an-vua-ié"],["effacer","cancellare","e-fa-sé"],["enregistrer","salvare","an-rë-jis-tré"],["le mot de passe","la password","mo-dë-pàs"],["les infos","le notizie","én-fó"]],
+ phrases:[["J'ai *téléchargé* l'application sur mon portable.","Ho scaricato l'applicazione sul cellulare."],["Je ne me *souviens* pas de mon mot de passe.","Non ricordo la mia password."],["Tu peux m'*envoyer* le fichier par mail ?","Puoi mandarmi il file per email?"],["Je l'ai *enregistré* sur le bureau.","L'ho salvato sul desktop."],["Je lis les infos en *ligne* chaque matin.","Leggo le notizie online ogni mattina."],["Mon ordinateur est *tombé* en panne.","Il mio computer si è rotto."],["*Efface* ces vieux messages.","Cancella quei vecchi messaggi."],["L'écran s'est *bloqué*.","Lo schermo si è bloccato."]]},
+{id:"b1u3", title:"Nature et environnement", emoji:"🌱",
+ grammar:{title:"Il futur simple", body:"Futuro: infinito + <b>-ai, -as, -a, -ons, -ez, -ont</b>. <i>Je parlerai, tu finiras</i>.<br><br>Irregolari: <b>serai</b> (être), <b>aurai</b> (avoir), <b>ferai</b> (faire), <b>irai</b> (aller), <b>pourrai</b> (pouvoir), <b>faudra</b> (falloir).<br><br><i>Il faudra prendre des mesures urgentes</i> = Bisognerà prendere misure urgenti."},
+ vocab:[["l'environnement","l'ambiente","an-vi-ron-màn"],["le changement climatique","il cambiamento climatico","scianj-màn kli-ma-tìk"],["la pollution","l'inquinamento","po-lü-siòn"],["le recyclage","il riciclaggio","rë-si-klàj"],["les déchets","i rifiuti","de-scè"],["la forêt","la foresta","fo-rè"],["le fleuve","il fiume","flöv"],["la sécheresse","la siccità","se-scë-rès"],["l'énergie","l'energia","e-ner-jì"],["renouvelable","rinnovabile","rë-nuv-làbl"],["l'incendie","l'incendio","én-san-dì"],["l'espèce","la specie","es-pès"]],
+ phrases:[["Nous devons *recycler* le plastique et le verre.","Dobbiamo riciclare la plastica e il vetro."],["La pollution *empire* chaque année.","L'inquinamento peggiora ogni anno."],["À l'avenir, nous *utiliserons* des énergies renouvelables.","In futuro useremo energie rinnovabili."],["L'incendie a *détruit* des milliers d'hectares.","L'incendio ha distrutto migliaia di ettari."],["Beaucoup d'espèces sont en *danger*.","Molte specie sono in pericolo."],["La sécheresse *touche* le sud du pays.","La siccità colpisce il sud del paese."],["Il *faudra* prendre des mesures urgentes.","Bisognerà prendere misure urgenti."],["Ne *jette* pas tes déchets par terre.","Non gettare i rifiuti per terra."]]},
+{id:"b1u4", title:"Projets et rêves", emoji:"🎯",
+ grammar:{title:"Il conditionnel", body:"Condizionale: radice del futuro + desinenze dell'imperfetto: <i>j'aimerais, tu voudrais, il pourrait</i>.<br><br>Usi: desideri (<i>J'aimerais vivre à l'étranger</i>), cortesia (<i>Pourriez-vous m'aider ?</i>), consigli (<i>À ta place, j'accepterais</i>).<br><br>Irregolari come al futuro: <b>serais, aurais, ferais, irais, pourrais, devrais</b>."},
+ vocab:[["le projet","il progetto","pro-jè"],["le but","l'obiettivo","büt"],["le rêve","il sogno","rev"],["réussir","riuscire","re-ü-sìr"],["essayer","provare","e-se-ié"],["améliorer","migliorare","a-me-lio-ré"],["changer","cambiare","scian-jé"],["décider","decidere","de-si-dé"],["choisir","scegliere","sciua-zìr"],["la réussite","il successo","re-ü-sìt"],["l'échec","il fallimento","e-scèk"],["oser","osare","o-zé"]],
+ phrases:[["J'*aimerais* vivre à l'étranger.","Mi piacerebbe vivere all'estero."],["*Pourriez*-vous m'aider avec ce projet ?","Potrebbe aiutarmi con questo progetto?"],["À ta place, j'*accepterais* l'offre.","Al posto tuo, accetterei l'offerta."],["Mon but est de *parler* français couramment.","Il mio obiettivo è parlare francese fluentemente."],["J'*essaierai* de faire de mon mieux.","Cercherò di fare del mio meglio."],["Elle a *réussi* tout ce qu'elle voulait.","È riuscita in tutto ciò che voleva."],["Tu *devrais* choisir calmement.","Dovresti scegliere con calma."],["Il faut *oser* pour réussir.","Bisogna osare per riuscire."]]},
+{id:"b1u5", title:"Le subjonctif", emoji:"🔮",
+ grammar:{title:"Il subjonctif présent", body:"Dalla 3ª plurale del presente: ils parlent → <b>que je parle</b>; ils finissent → <b>que je finisse</b>.<br><br>Si usa dopo: <b>il faut que, vouloir que, avant que, pour que, bien que</b>…<br><br><i>Il faut que tu viennes</i> = Bisogna che tu venga.<br><br>Irregolari: <b>sois</b> (être), <b>aie</b> (avoir), <b>aille</b> (aller), <b>fasse</b> (faire), <b>puisse</b> (pouvoir), <b>sache</b> (savoir)."},
+ vocab:[["il faut que","bisogna che","il-fo-kë"],["vouloir que","volere che","vu-luàr kë"],["espérer","sperare","es-pe-ré"],["souhaiter","augurare / desiderare","sue-té"],["douter","dubitare","du-té"],["conseiller","consigliare","kon-se-ié"],["demander","chiedere","dë-man-dé"],["interdire","proibire","én-ter-dìr"],["permettre","permettere","per-mètr"],["peut-être","forse","pö-tètr"],["avant que","prima che","a-vàn kë"],["pour que","affinché","pur kë"]],
+ phrases:[["Je veux que tu *viennes* à la fête.","Voglio che tu venga alla festa."],["J'espère que tu *feras* bon voyage.","Spero che tu faccia buon viaggio."],["Il faut que tu *étudies* chaque jour.","Bisogna che tu studi ogni giorno."],["Je te le dis pour que tu le *saches*.","Te lo dico affinché tu lo sappia."],["Je ne pense pas que ce *soit* une bonne idée.","Non penso che sia una buona idea."],["Bien qu'il *fasse* froid, on sort.","Benché faccia freddo, usciamo."],["Appelle-moi avant qu'il ne *parte*.","Chiamami prima che parta."],["Il est possible qu'elle *aille* au concert.","È possibile che lei vada al concerto."]]},
+{id:"b1u6", title:"Culture francophone", emoji:"🥖",
+ grammar:{title:"ON impersonale e usanze", body:"<b>On</b> = si impersonale (o «noi» colloquiale), verbo alla 3ª singolare: <i>En France, on dîne à 20 heures</i> = In Francia si cena alle 20.<br><br><i>On y va ?</i> = Andiamo?<br><br>Il francese è parlato in 5 continenti: Francia, Belgio, Svizzera, Canada (Québec), Africa francofona — oltre 300 milioni di parlanti."},
+ vocab:[["la coutume","l'usanza","ku-tùm"],["la tradition","la tradizione","tra-di-siòn"],["la francophonie","la francofonia","fran-ko-fo-nì"],["le patrimoine","il patrimonio","pa-tri-muàn"],["la chanson","la canzone","scian-sòn"],["la bande dessinée","il fumetto","band de-si-né"],["le quartier","il quartiere","kar-tié"],["la terrasse","il dehors del caffè","te-ràs"],["la boulangerie","la panetteria","bu-lan-jë-rì"],["le marché","il mercato","mar-scé"],["le cinéma","il cinema","si-ne-mà"],["la baguette","la baguette","ba-ghèt"]],
+ phrases:[["En France, on *dîne* vers vingt heures.","In Francia si cena verso le venti."],["On *achète* le pain à la boulangerie.","Il pane si compra in panetteria."],["La chanson française est connue dans le monde *entier*.","La canzone francese è conosciuta in tutto il mondo."],["On aime prendre un café en *terrasse*.","Ci piace prendere un caffè al tavolino fuori."],["La bande dessinée belge est un art *majeur*.","Il fumetto belga è un'arte maggiore."],["Le français se *parle* sur cinq continents.","Il francese si parla in cinque continenti."],["Chaque quartier a son propre *marché*.","Ogni quartiere ha il suo mercato."],["Ce centre historique fait partie du *patrimoine* mondial.","Questo centro storico fa parte del patrimonio mondiale."]]}
+]}
+];
+
+// En avant ! — banca contenuti francese (parte B: B2, C1, C2)
+const DB_B = [
+{id:"B2", name:"Intermedio alto", desc:"Lavoro avanzato, dibattito, ipotesi, società, imperativo e modi di dire.", units:[
+{id:"b2u1", title:"Monde du travail", emoji:"📊",
+ grammar:{title:"Passiva e connettori formali", body:"Passiva: <b>être + participio</b> (accordato): <i>Le contrat a été signé hier</i>.<br><br>Connettori formali: <b>cependant</b> (tuttavia), <b>pourtant</b> (eppure), <b>en outre</b> (inoltre), <b>quant à</b> (quanto a), <b>en raison de</b> (a causa di), <b>par conséquent</b> (di conseguenza)."},
+ vocab:[["l'entretien","il colloquio","an-trë-tién"],["le CV","il curriculum","se-vé"],["le poste","il posto / la posizione","post"],["le licenciement","il licenziamento","li-san-si-màn"],["la grève","lo sciopero","grev"],["la promotion","la promozione","pro-mo-siòn"],["le stage","lo stage / tirocinio","staj"],["la formation","la formazione","for-ma-siòn"],["l'augmentation","l'aumento","og-man-ta-siòn"],["l'équipe","la squadra / il team","e-kìp"],["embaucher","assumere","an-bo-scé"],["démissionner","dimettersi","de-mi-sio-né"]],
+ phrases:[["Demain, j'ai un *entretien* d'embauche.","Domani ho un colloquio di lavoro."],["L'entreprise a *embauché* dix personnes.","L'azienda ha assunto dieci persone."],["On lui a *proposé* une promotion importante.","Gli hanno proposto una promozione importante."],["Les salariés sont en *grève* depuis lundi.","I dipendenti sono in sciopero da lunedì."],["Le contrat a été *signé* par les deux parties.","Il contratto è stato firmato da entrambe le parti."],["En raison de la crise, il y a eu des *licenciements*.","A causa della crisi, ci sono stati licenziamenti."],["Elle a décidé de *démissionner*.","Ha deciso di dimettersi."],["Quant au *salaire*, il est négociable.","Quanto allo stipendio, è negoziabile."]]},
+{id:"b2u2", title:"Argumenter et débattre", emoji:"🗣️",
+ grammar:{title:"Esprimere opinione e disaccordo", body:"Opinione + indicativo: <i>Je pense que tu as raison</i>. Negazione + congiuntivo: <i>Je ne pense pas que tu aies raison</i>.<br><br>Formule: <b>à mon avis</b>, <b>de mon point de vue</b>, <b>je suis d'accord avec</b>, <b>d'un côté... de l'autre</b>.<br><br><b>Bien que</b> + congiuntivo: <i>Bien que tu aies raison…</i> = Benché tu abbia ragione…"},
+ vocab:[["l'argument","l'argomentazione","ar-gü-màn"],["l'avis","l'opinione","a-vì"],["le point de vue","il punto di vista","puén-dë-vü"],["être d'accord","essere d'accordo","etr da-kòr"],["la raison","la ragione","re-zòn"],["le désaccord","il disaccordo","de-za-kòr"],["défendre","difendere","de-fàndr"],["réfuter","confutare","re-fü-té"],["convaincre","convincere","kon-vénkr"],["la position","la posizione","po-zi-siòn"],["nuancer","precisare / sfumare","nü-an-sé"],["soulever","sollevare","sul-vé"]],
+ phrases:[["À mon *avis*, c'est une erreur.","Secondo me, è un errore."],["Je ne suis pas du tout *d'accord* avec toi.","Non sono affatto d'accordo con te."],["D'un côté tu as raison, de l'*autre* non.","Da un lato hai ragione, dall'altro no."],["Bien que tu ne me *croies* pas, c'est vrai.","Anche se non mi credi, è vero."],["Je voudrais *nuancer* ce que j'ai dit.","Vorrei precisare quello che ho detto."],["Ses arguments ne me *convainquent* pas.","Le sue argomentazioni non mi convincono."],["Vous avez *soulevé* une question intéressante.","Ha sollevato una questione interessante."],["Il *défend* sa position avec fermeté.","Difende la sua posizione con fermezza."]]},
+{id:"b2u3", title:"Hypothèses", emoji:"🎲",
+ grammar:{title:"Il periodo ipotetico", body:"Ipotesi irreale nel presente: <b>Si + imparfait → conditionnel</b>: <i>Si j'avais de l'argent, je voyagerais</i> = Se avessi soldi, viaggerei.<br><br>Irrealtà nel passato: <b>Si + plus-que-parfait → conditionnel passé</b>: <i>Si j'avais su, je serais venu</i> = Se avessi saputo, sarei venuto.<br><br>Attenzione: dopo <b>si</b> MAI il condizionale!"},
+ vocab:[["l'hypothèse","l'ipotesi","i-po-tèz"],["la condition","la condizione","kon-di-siòn"],["supposer","supporre","sü-po-zé"],["imaginer","immaginare","i-ma-ji-né"],["risquer","rischiare","ris-ké"],["la possibilité","la possibilità","po-si-bi-li-té"],["la chance","la fortuna","scians"],["le hasard","il caso","a-zàr"],["la coïncidence","la coincidenza","ko-én-si-dàns"],["le destin","il destino","des-tén"],["le pari","la scommessa","pa-rì"],["le risque","il rischio","risk"]],
+ phrases:[["Si j'*avais* plus de temps, j'apprendrais une autre langue.","Se avessi più tempo, imparerei un'altra lingua."],["Si j'*étais* riche, je ferais le tour du monde.","Se fossi ricco, farei il giro del mondo."],["Si j'avais *su*, je serais venu plus tôt.","Se avessi saputo, sarei venuto prima."],["Il m'a demandé de l'*aider* à déménager.","Mi ha chiesto di aiutarlo a traslocare."],["Je l'ai trouvé par pur *hasard*.","L'ho trovato per puro caso."],["Je ne *risquerais* pas autant d'argent.","Non rischierei così tanti soldi."],["Il fait comme si de rien n'*était*.","Fa come se niente fosse."],["Quelle *coïncidence* de te voir ici !","Che coincidenza vederti qui!"]]},
+{id:"b2u4", title:"Société et actualité", emoji:"📰",
+ grammar:{title:"Il discorso indiretto", body:"I tempi «retrocedono»:<br>présent → imparfait: <i>« Je suis fatigué » → Il a dit qu'il était fatigué</i><br>passé composé → plus-que-parfait: <i>« J'ai vu » → Il a dit qu'il avait vu</i><br>futur → conditionnel: <i>« J'irai » → Il a dit qu'il irait</i>.<br><br>Anche i riferimenti cambiano: aujourd'hui → ce jour-là, ici → là."},
+ vocab:[["la société","la società","so-sie-té"],["le gouvernement","il governo","gu-ver-në-màn"],["les élections","le elezioni","e-lek-siòn"],["le citoyen","il cittadino","si-tua-ién"],["le droit","il diritto","druà"],["le devoir","il dovere","dë-vuàr"],["la loi","la legge","luà"],["l'égalité","l'uguaglianza","e-ga-li-té"],["la pauvreté","la povertà","po-vrë-té"],["le chômage","la disoccupazione","scio-màj"],["la manifestation","la manifestazione","ma-ni-fes-ta-siòn"],["le sondage","il sondaggio","son-dàj"]],
+ phrases:[["Le gouvernement a *adopté* une nouvelle loi.","Il governo ha adottato una nuova legge."],["Il a dit qu'il *viendrait* à la manifestation.","Disse che sarebbe venuto alla manifestazione."],["Le chômage a *baissé* ce trimestre.","La disoccupazione è scesa questo trimestre."],["Tous les citoyens ont les mêmes *droits*.","Tutti i cittadini hanno gli stessi diritti."],["Selon le sondage, la majorité est *pour*.","Secondo il sondaggio, la maggioranza è a favore."],["Elle a assuré qu'elle ne *savait* rien.","Assicurò che non sapeva nulla."],["La lutte contre la pauvreté est une *priorité*.","La lotta contro la povertà è una priorità."],["Les élections *auront* lieu en mars.","Le elezioni si terranno a marzo."]]},
+{id:"b2u5", title:"Corps et bien-être", emoji:"🧘",
+ grammar:{title:"L'impératif", body:"Imperativo = presente senza soggetto: <i>Parle ! Finis ! Prends !</i> (i verbi in -er perdono la S: <i>parle</i>, ma <i>parles-en</i>).<br><br>Negativo: <i>Ne t'inquiète pas</i> = Non preoccuparti.<br><br>Con pronomi: affermativo dopo (<i>Dis-le-moi</i>), negativo prima (<i>Ne me le dis pas</i>).<br><br>Irregolari: <b>sois</b> (être), <b>aie</b> (avoir), <b>sache</b> (savoir), <b>va / vas-y</b>."},
+ vocab:[["le bien-être","il benessere","bien-nètr"],["l'habitude","l'abitudine","a-bi-tùd"],["sain","sano","sén"],["le repos","il riposo","rë-pó"],["le stress","lo stress","stres"],["l'anxiété","l'ansia","ank-sie-té"],["respirer","respirare","res-pi-ré"],["s'entraîner","allenarsi","san-tre-né"],["l'alimentation","l'alimentazione","a-li-man-ta-siòn"],["le sommeil","il sonno","so-mèi"],["se détendre","rilassarsi","së de-tàndr"],["prendre soin de soi","prendersi cura di sé","prandr suén dë suà"]],
+ phrases:[["*Prends* soin de toi et repose-toi.","Prenditi cura di te e riposati."],["Ne t'*inquiète* pas autant pour le travail.","Non preoccuparti tanto per il lavoro."],["*Respire* profondément et détends-toi.","Respira profondamente e rilassati."],["Une alimentation *saine* est fondamentale.","Un'alimentazione sana è fondamentale."],["Le stress *nuit* à la qualité du sommeil.","Lo stress nuoce alla qualità del sonno."],["*Entraîne*-toi au moins trois fois par semaine.","Allenati almeno tre volte a settimana."],["Dis-moi la vérité, *dis*-la-moi maintenant.","Dimmi la verità, dimmela ora."],["Ne *remets* pas à demain ce que tu peux faire aujourd'hui.","Non rimandare a domani quello che puoi fare oggi."]]},
+{id:"b2u6", title:"Expressions idiomatiques", emoji:"🎭",
+ grammar:{title:"Modi di dire francesi", body:"Non si traducono alla lettera:<br><b>coûter les yeux de la tête</b> = costare un occhio della testa<br><b>poser un lapin</b> («piazzare un coniglio») = dare buca<br><b>avoir le cafard</b> («avere lo scarafaggio») = essere giù di morale<br><b>être dans la lune</b> = essere tra le nuvole<br><b>il pleut des cordes</b> = piove a dirotto<br><b>tu me manques</b> = mi manchi (costruzione rovesciata!)."},
+ vocab:[["poser un lapin","dare buca","po-zé œn la-pén"],["avoir le cafard","essere giù di morale","a-vuàr lë ka-fàr"],["être dans la lune","essere tra le nuvole","etr dan la lün"],["manquer à","mancare (a qualcuno)","man-ké"],["faire la grasse matinée","dormire fino a tardi","gras ma-ti-né"],["avoir envie de","avere voglia di","a-vuàr an-vì"],["en avoir marre","averne abbastanza","an-a-vuàr mar"],["c'est du gâteau","è una passeggiata","se dü ga-tó"],["il pleut des cordes","piove a dirotto","il plö de kord"],["coûter les yeux de la tête","costare un occhio","ku-té le-ziö"],["mettre les pieds dans le plat","fare una gaffe","metr le pié"],["se dépêcher","sbrigarsi","së de-pe-scé"]],
+ phrases:[["Tu me *manques* beaucoup.","Mi manchi molto."],["Il m'a encore *posé* un lapin !","Mi ha dato buca di nuovo!"],["J'ai mis les *pieds* dans le plat à la réunion.","Ho fatto una gaffe alla riunione."],["Cet examen, c'est du *gâteau*.","Questo esame è una passeggiata."],["Il *pleut* des cordes aujourd'hui.","Piove a dirotto oggi."],["J'ai *envie* de te voir bientôt.","Ho voglia di vederti presto."],["*Dépêche*-toi ou tu seras en retard !","Sbrigati o farai tardi!"],["J'en ai *marre* de ce bruit.","Ne ho abbastanza di questo rumore."]]}
+]},
+{id:"C1", name:"Avanzato", desc:"Registro formale, economia, scienza, perifrasi, arte e francese familiare.", units:[
+{id:"c1u1", title:"Registre formel", emoji:"🎩",
+ grammar:{title:"Il registro formale", body:"Formule scritte: <b>Veuillez</b> + infinito (Voglia…), <b>Je vous prie d'agréer mes salutations distinguées</b> (Distinti saluti), <b>ci-joint</b> (in allegato), <b>dans les meilleurs délais</b> (al più presto).<br><br>Il condizionale e l'imperfetto attenuano: <i>Je souhaiterais obtenir…</i> = Vorrei ottenere…<br><br><b>Vous</b> di cortesia sempre in contesti formali."},
+ vocab:[["veuillez","voglia (cortesia)","vö-ié"],["cordialement","cordialmente","kor-dial-màn"],["ci-joint","in allegato","si-juén"],["solliciter","richiedere","so-li-si-té"],["s'excuser","scusarsi","sek-skü-zé"],["remercier","ringraziare","rë-mer-sié"],["le destinataire","il destinatario","des-ti-na-tèr"],["l'expéditeur","il mittente","ek-spe-di-tör"],["la demande","la richiesta","dë-mànd"],["le dossier","la pratica","do-sié"],["le délai","la scadenza / il termine","de-lè"],["faire part de","comunicare","fer par dë"]],
+ phrases:[["Je vous *remercie* par avance de votre attention.","La ringrazio anticipatamente per l'attenzione."],["Veuillez trouver *ci-joint* le document demandé.","Trovi in allegato il documento richiesto."],["Je souhaiterais *solliciter* des informations sur le cours.","Vorrei richiedere informazioni sul corso."],["Je vous prie de m'*excuser* pour ce contretemps.","La prego di scusarmi per il contrattempo."],["Le délai d'inscription *expire* vendredi.","Il termine di iscrizione scade venerdì."],["Je reste à votre *disposition* pour toute question.","Resto a Sua disposizione per qualsiasi domanda."],["*Pourriez*-vous me confirmer le rendez-vous ?","Potrebbe confermarmi l'appuntamento?"],["Nous vous faisons *part* de notre décision.","Le comunichiamo la nostra decisione."]]},
+{id:"c1u2", title:"Économie et affaires", emoji:"💹",
+ grammar:{title:"Nominalizzazione e stile economico", body:"Lo stile formale preferisce i sostantivi: <i>augmenter → la hausse</i>, <i>croître → la croissance</i>, <i>investir → l'investissement</i>.<br><br>Locuzioni: <b>à la hausse / à la baisse</b> (in rialzo/ribasso), <b>à court/long terme</b> (a breve/lungo termine), <b>le chiffre d'affaires</b> (il fatturato)."},
+ vocab:[["l'investissement","l'investimento","én-ves-tis-màn"],["la croissance","la crescita","krua-sàns"],["la dette","il debito","det"],["l'impôt","la tassa","én-pó"],["la bourse","la borsa","burs"],["les actions","le azioni","ak-siòn"],["le bénéfice","il profitto","be-ne-fìs"],["la perte","la perdita","pert"],["le chiffre d'affaires","il fatturato","scifr da-fèr"],["le budget","il bilancio","büd-jè"],["l'inflation","l'inflazione","én-fla-siòn"],["le taux d'intérêt","il tasso d'interesse","to dén-te-rè"]],
+ phrases:[["L'inflation a *augmenté* de deux points.","L'inflazione è aumentata di due punti."],["L'entreprise est *cotée* en bourse depuis 2020.","L'azienda è quotata in borsa dal 2020."],["À long *terme*, l'investissement sera rentable.","A lungo termine, l'investimento sarà redditizio."],["Les bénéfices ont *dépassé* les attentes.","I profitti hanno superato le aspettative."],["La banque centrale a *baissé* les taux d'intérêt.","La banca centrale ha abbassato i tassi d'interesse."],["Il faut *ajuster* le budget annuel.","Bisogna aggiustare il bilancio annuale."],["La dette publique est à la *hausse*.","Il debito pubblico è in rialzo."],["Le chiffre d'affaires a *progressé* de dix pour cent.","Il fatturato è cresciuto del dieci per cento."]]},
+{id:"c1u3", title:"Sciences et savoir", emoji:"🔬",
+ grammar:{title:"DONT, LEQUEL e i connettori", body:"<b>Dont</b> = di cui / il cui: <i>Le chercheur dont la théorie a été primée</i>.<br><br><b>Lequel/laquelle</b> dopo preposizione: <i>l'étude sur laquelle je travaille</i>.<br><br>Connettori causali e consecutivi: <b>étant donné que</b> (dato che), <b>d'où</b> (da cui), <b>par conséquent</b>, <b>en revanche</b> (in compenso)."},
+ vocab:[["la recherche","la ricerca","rë-scersc"],["la découverte","la scoperta","de-ku-vèrt"],["la preuve","la prova","pröv"],["la donnée","il dato","do-né"],["la théorie","la teoria","te-o-rì"],["le développement","lo sviluppo","dev-lop-màn"],["l'avancée","il progresso","a-van-sé"],["l'essai","la sperimentazione / il saggio","e-sè"],["le vaccin","il vaccino","vak-sén"],["la connaissance","la conoscenza","ko-ne-sàns"],["vérifier","verificare","ve-ri-fié"],["le chercheur","il ricercatore","scer-sciör"]],
+ phrases:[["Les données *confirment* l'hypothèse initiale.","I dati confermano l'ipotesi iniziale."],["La découverte *représente* une avancée majeure.","La scoperta rappresenta un progresso importante."],["Le chercheur dont la théorie a été *primée* est français.","Il ricercatore la cui teoria è stata premiata è francese."],["Étant donné qu'il n'y a pas de preuves, l'étude *continue*.","Dato che non ci sono prove, lo studio continua."],["Il faut *vérifier* les résultats deux fois.","Bisogna verificare i risultati due volte."],["Le vaccin a *passé* tous les essais cliniques.","Il vaccino ha superato tutte le sperimentazioni cliniche."],["Ils cherchent des chercheurs qui *maîtrisent* l'anglais.","Cercano ricercatori che padroneggino l'inglese."],["Le développement technologique *avance* sans cesse.","Lo sviluppo tecnologico avanza senza sosta."]]},
+{id:"c1u4", title:"Périphrases verbales", emoji:"⚙️",
+ grammar:{title:"Le perifrasi verbali", body:"<b>être en train de</b> + inf. = stare facendo: <i>Je suis en train de lire</i>.<br><b>venir de</b> + inf. = avere appena: <i>Je viens d'arriver</i>.<br><b>être sur le point de</b> = stare per.<br><b>se mettre à</b> = mettersi a. <b>arrêter de</b> = smettere di. <b>finir par</b> = finire per. <b>faillir</b> + inf. = mancare poco: <i>J'ai failli tomber</i> = Per poco non cadevo. <b>avoir beau</b> + inf. = avere un bel (fare)…"},
+ vocab:[["être en train de","stare facendo","etr an trén dë"],["venir de","avere appena (fatto)","vë-nìr dë"],["être sur le point de","stare per","sür lë puén"],["se mettre à","mettersi a","së metr a"],["arrêter de","smettere di","a-re-té dë"],["continuer à","continuare a","kon-ti-nü-é"],["finir par","finire per","fi-nìr par"],["faillir","mancarci poco","fa-iìr"],["avoir beau","avere un bel (fare)","a-vuàr bó"],["recommencer à","ricominciare a","rë-ko-man-sé"],["être censé","essere tenuto a","etr san-sé"],["tenir à","tenerci a","të-nìr a"]],
+ phrases:[["Je suis en *train* de préparer le rapport.","Sto preparando il rapporto."],["Je *viens* de terminer le dossier.","Ho appena finito la pratica."],["Il a *arrêté* de fumer il y a un mois.","Ha smesso di fumare un mese fa."],["Elle s'est *mise* à pleuvoir soudainement.","Si è messo a piovere all'improvviso."],["Je suis sur le *point* de sortir.","Sto per uscire."],["Il *continue* à travailler dans la même entreprise.","Continua a lavorare nella stessa azienda."],["J'ai *failli* rater le train.","Per poco non perdevo il treno."],["Tu as *beau* insister, c'est non.","Hai un bell'insistere, è no."]]},
+{id:"c1u5", title:"Art et littérature", emoji:"🎨",
+ grammar:{title:"Il passé simple e il lessico critico", body:"Il <b>passé simple</b> è il passato remoto letterario, si legge nei romanzi: <i>il parla, il fit, il fut, il eut, il vint</i>.<br><br>Non si usa nel parlato, ma va riconosciuto: <i>Elle ouvrit la porte et sortit</i> = Aprì la porta e uscì.<br><br>Lessico critico: <b>l'œuvre</b> (l'opera), <b>l'intrigue</b> (la trama), <b>dépeindre</b> (dipingere/ritrarre), <b>bouleversant</b> (sconvolgente/commovente)."},
+ vocab:[["l'œuvre","l'opera","övr"],["le roman","il romanzo","ro-màn"],["le tableau","il quadro","ta-bló"],["l'intrigue","la trama","én-trìg"],["le personnage","il personaggio","per-so-nàj"],["le style","lo stile","stil"],["le chef-d'œuvre","il capolavoro","scè-dövr"],["le peintre","il pittore","péntr"],["l'écrivain","lo scrittore","e-kri-vén"],["émouvant","commovente","e-mu-vàn"],["dépeindre","ritrarre / dipingere","de-péndr"],["l'exposition","la mostra","ek-spo-zi-siòn"]],
+ phrases:[["Le roman *dépeint* la société de l'époque.","Il romanzo ritrae la società dell'epoca."],["L'intrigue est complexe mais *fascinante*.","La trama è complessa ma affascinante."],["Ce tableau est un véritable chef-*d'œuvre*.","Questo quadro è un autentico capolavoro."],["Le personnage principal *évolue* au fil du livre.","Il personaggio principale evolve nel corso del libro."],["L'exposition *réunit* cinquante œuvres du peintre.","La mostra riunisce cinquanta opere del pittore."],["Son style est sobre mais *émouvant*.","Il suo stile è sobrio ma commovente."],["Elle *ouvrit* la porte et sortit sans un mot.","Aprì la porta e uscì senza una parola."],["La critique a *salué* son dernier roman.","La critica ha elogiato il suo ultimo romanzo."]]},
+{id:"c1u6", title:"Français familier", emoji:"😎",
+ grammar:{title:"La lingua di tutti i giorni", body:"Nel parlato informale:<br><b>le boulot</b> = il lavoro, <b>le fric</b> = i soldi, <b>le mec</b> = il tizio, <b>bosser</b> = lavorare, <b>kiffer</b> = adorare, <b>la bagnole</b> = la macchina.<br><br>Il <b>ne</b> si omette: <i>J'sais pas</i> (= je ne sais pas).<br><br><b>Verlan</b> (sillabe invertite): <i>ouf</i> = fou (pazzesco), <i>meuf</i> = femme.<br><br>Mai in contesti formali!"},
+ vocab:[["le boulot","il lavoro (colloq.)","bu-ló"],["le fric","i soldi (colloq.)","frik"],["le mec","il tizio / ragazzo","mek"],["la meuf","la ragazza (verlan)","möf"],["bosser","lavorare (colloq.)","bo-sé"],["kiffer","adorare (colloq.)","ki-fé"],["le truc","il coso / la cosa","trük"],["la bagnole","la macchina (colloq.)","ba-gnòl"],["le pote","l'amico (colloq.)","pot"],["avoir la flemme","non avere voglia","a-vuàr la flem"],["ouais","sì (colloq.)","uè"],["c'est ouf","è pazzesco (verlan)","se uf"]],
+ phrases:[["Ce *boulot* me plaît beaucoup.","Questo lavoro mi piace molto."],["J'ai pas de *fric* avant la fin du mois.","Non ho soldi fino a fine mese."],["On se *retrouve* samedi avec les potes ?","Ci vediamo sabato con gli amici?"],["Je *kiffe* ta nouvelle veste !","Adoro la tua giacca nuova!"],["J'ai la *flemme* de sortir ce soir.","Non ho voglia di uscire stasera."],["Il *bosse* dans une boîte parisienne.","Lavora in un'azienda parigina."],["C'est *ouf*, ce concert !","È pazzesco questo concerto!"],["Passe-moi ce *truc*, s'il te plaît.","Passami quel coso, per favore."]]}
+]},
+{id:"C2", name:"Padronanza", desc:"Sfumature, proverbi, linguaggio giuridico, retorica, varianti e falsi amici.", units:[
+{id:"c2u1", title:"Nuances et synonymes", emoji:"🎯",
+ grammar:{title:"Precisione lessicale", body:"Al C2 si scelgono le sfumature:<br>Registri di «morire»: <b>décéder</b> (formale), <b>mourir</b> (neutro), <b>s'éteindre</b> (poetico).<br><br><b>s'apercevoir</b> (accorgersi) ≠ <b>apercevoir</b> (scorgere) ≠ <b>entrevoir</b> (intravedere).<br><br>Intensità: <i>fâché → furieux → hors de lui</i>."},
+ vocab:[["décéder","morire (formale)","de-se-dé"],["s'apercevoir","accorgersi","sa-per-së-vuàr"],["entrevoir","intravedere","antr-vuàr"],["se languir de","struggersi per","së lan-ghìr"],["abhorrer","aborrire","a-bo-ré"],["convoiter","bramare","kon-vua-té"],["rare","raro","rar"],["progressif","graduale","pro-gre-sìf"],["inébranlable","incrollabile","i-ne-bran-làbl"],["limpide","limpido / chiarissimo","lén-pìd"],["ténu","tenue","te-nü"],["insolite","insolito","én-so-lìt"]],
+ phrases:[["Je ne me suis *aperçu* de l'erreur qu'hier.","Mi sono accorto dell'errore solo ieri."],["Elle se *languit* des étés de son enfance.","Si strugge per le estati della sua infanzia."],["On *entrevoit* une sortie de crise.","Si intravede una via d'uscita dalla crisi."],["Il garde une discipline *inébranlable*.","Mantiene una disciplina incrollabile."],["Le patient est *décédé* à l'aube.","Il paziente è deceduto all'alba."],["Une lumière *ténue* éclairait la salle.","Una luce tenue illuminava la sala."],["Le changement sera *progressif* mais constant.","Il cambiamento sarà graduale ma costante."],["Son raisonnement est d'une clarté *limpide*.","Il suo ragionamento è di una chiarezza limpida."]]},
+{id:"c2u2", title:"Proverbes et locutions", emoji:"📜",
+ grammar:{title:"I proverbi", body:"Saggezza popolare francese:<br><b>Mieux vaut tard que jamais</b> = Meglio tardi che mai.<br><b>L'habit ne fait pas le moine</b> = L'abito non fa il monaco.<br><b>Qui vivra verra</b> = Chi vivrà vedrà.<br><b>Petit à petit, l'oiseau fait son nid</b> ≈ A poco a poco si fa il nido.<br><b>Faire d'une pierre deux coups</b> = Due piccioni con una fava."},
+ vocab:[["le proverbe","il proverbio","pro-vèrb"],["la morale","la morale","mo-ràl"],["mieux vaut tard que jamais","meglio tardi che mai","miö vo tar"],["l'habit ne fait pas le moine","l'abito non fa il monaco","la-bì"],["qui vivra verra","chi vivrà vedrà","ki vi-vrà ve-rà"],["petit à petit l'oiseau fait son nid","piano piano si costruisce","pëtì-a-pëtì"],["faire d'une pierre deux coups","due piccioni con una fava","dün pier dö ku"],["après la pluie le beau temps","dopo la pioggia il sereno","a-prè la pluì"],["loin des yeux loin du cœur","lontano dagli occhi...","luén de-ziö"],["être entre le marteau et l'enclume","tra l'incudine e il martello","mar-tó an-klùm"],["qui trop embrasse mal étreint","chi troppo vuole nulla stringe","ki tro an-bràs"],["chacun voit midi à sa porte","ognuno guarda il proprio interesse","scia-kœn vua mi-dì"]],
+ phrases:[["Mieux vaut *tard* que jamais.","Meglio tardi che mai."],["L'habit ne fait pas le *moine*.","L'abito non fa il monaco."],["Qui *vivra* verra.","Chi vivrà vedrà."],["Après la *pluie*, le beau temps.","Dopo la pioggia, il sereno."],["J'ai fait d'une *pierre* deux coups.","Ho preso due piccioni con una fava."],["Je suis entre le *marteau* et l'enclume.","Sono tra l'incudine e il martello."],["Petit à petit, l'oiseau fait son *nid*.","A poco a poco, l'uccello fa il suo nido."],["Loin des yeux, loin du *cœur*.","Lontano dagli occhi, lontano dal cuore."]]},
+{id:"c2u3", title:"Langue juridique", emoji:"⚖️",
+ grammar:{title:"Il francese giuridico", body:"Formule: <b>en vertu de</b> (in virtù di), <b>conformément à</b> (ai sensi di), <b>sauf clause contraire</b> (salvo patto contrario), <b>le soussigné</b> (il sottoscritto), <b>ci-après dénommé</b> (di seguito denominato).<br><br>Participi assoluti: <i>Vu le dossier, il est décidé que…</i> = Visto il fascicolo, si decide che…"},
+ vocab:[["le contrat","il contratto","kon-trà"],["la clause","la clausola","kloz"],["le demandeur","l'attore (in giudizio)","dë-man-dör"],["le défendeur","il convenuto","de-fan-dör"],["le jugement","la sentenza","jüj-màn"],["le juge","il giudice","jüj"],["le recours","il ricorso","rë-kùr"],["enfreindre","violare","an-fréndr"],["l'indemnité","il risarcimento","én-dem-ni-té"],["le délai légal","il termine legale","de-lè le-gàl"],["en vertu de","in virtù di","an ver-tü dë"],["le soussigné","il sottoscritto","su-si-gné"]],
+ phrases:[["Le contrat *entrera* en vigueur le premier janvier.","Il contratto entrerà in vigore il primo gennaio."],["La clause trois *fixe* les conditions de paiement.","La clausola tre stabilisce le condizioni di pagamento."],["Le juge a *rendu* son jugement en faveur du demandeur.","Il giudice ha emesso la sentenza a favore dell'attore."],["La partie qui *enfreint* le contrat devra payer une indemnité.","La parte che viola il contratto dovrà pagare un risarcimento."],["En vertu de ce qui *précède*, le recours est rejeté.","In virtù di quanto precede, il ricorso è respinto."],["Le *soussigné* déclare que ces informations sont exactes.","Il sottoscritto dichiara che queste informazioni sono esatte."],["Le délai pour faire *appel* est de quinze jours.","Il termine per fare appello è di quindici giorni."],["Sauf clause *contraire*, le droit français s'applique.","Salvo patto contrario, si applica il diritto francese."]]},
+{id:"c2u4", title:"Rhétorique et style", emoji:"🖋️",
+ grammar:{title:"Connettori del discorso colto", body:"Alto registro:<br><b>néanmoins</b> (nondimeno), <b>or</b> (orbene), <b>en fin de compte</b> (in fin dei conti), <b>il va sans dire</b> (va da sé), <b>il convient de souligner</b> (va sottolineato), <b>de surcroît</b> (per di più), <b>sciemment</b> (consapevolmente), <b>désormais</b> (d'ora in poi)."},
+ vocab:[["néanmoins","nondimeno","ne-an-muén"],["or","orbene / ora","or"],["en fin de compte","in fin dei conti","an fén dë kont"],["il va sans dire","va da sé","il va san dir"],["il convient de souligner","va sottolineato","il kon-vién"],["dans l'intérêt de","nell'interesse di","dan lén-te-rè"],["sous prétexte de","col pretesto di","su pre-tèkst"],["de surcroît","per di più","dë sür-kruà"],["par conséquent","di conseguenza","par kon-se-kàn"],["sciemment","consapevolmente","sia-màn"],["au préalable","preliminarmente","o pre-a-làbl"],["désormais","d'ora in poi","de-zor-mè"]],
+ phrases:[["Il va sans *dire* que l'effort en valait la peine.","Va da sé che lo sforzo ne è valso la pena."],["Il convient de *souligner* la qualité du travail.","Va sottolineata la qualità del lavoro."],["*Néanmoins*, des questions restent à résoudre.","Nondimeno, restano questioni da risolvere."],["Il l'a fait *sciemment*, en toute connaissance de cause.","L'ha fatto consapevolmente, con piena cognizione."],["En fin de *compte*, tout le monde y a gagné.","In fin dei conti, tutti ne hanno guadagnato."],["Dans l'*intérêt* de la transparence, ils ont publié les données.","Nell'interesse della trasparenza, hanno pubblicato i dati."],["De *surcroît*, le règlement a été approuvé.","Per di più, il regolamento è stato approvato."],["Par *conséquent*, la proposition est rejetée.","Di conseguenza, la proposta è respinta."]]},
+{id:"c2u5", title:"Variétés du français", emoji:"🌎",
+ grammar:{title:"Il francese nel mondo", body:"<b>Québec:</b> <i>le courriel</i> (email), <i>magasiner</i> (fare shopping), <i>la fin de semaine</i> (weekend), <i>le char</i> (auto), <i>la blonde</i> (fidanzata), <i>jaser</i> (chiacchierare).<br><br><b>Belgio/Svizzera:</b> <i>septante</i> (70), <i>nonante</i> (90), <i>huitante</i> (80, CH); <i>déjeuner</i> = colazione (non pranzo!).<br><br>In Africa il francese convive con centinaia di lingue locali."},
+ vocab:[["le courriel","l'email (Québec)","ku-rièl"],["magasiner","fare shopping (Qc)","ma-ga-zi-né"],["la fin de semaine","il weekend (Qc)","fén dë sëmèn"],["le char","l'auto (Qc)","sciar"],["la blonde","la fidanzata (Qc)","blond"],["jaser","chiacchierare (Qc)","ja-zé"],["septante","settanta (Be/Ch)","sep-tànt"],["nonante","novanta (Be/Ch)","no-nànt"],["huitante","ottanta (Ch)","ui-tànt"],["le déjeuner","la colazione (Be/Qc)","de-jö-né"],["le GSM","il cellulare (Be)","je-es-èm"],["tantôt","tra poco / poco fa (Be/Qc)","tan-tó"]],
+ phrases:[["Au Québec, on dit *courriel* au lieu de mail.","In Québec si dice courriel invece di mail."],["On va *magasiner* en fin de semaine ?","Andiamo a fare shopping nel weekend?"],["En Belgique, on dit *septante* et nonante.","In Belgio si dice septante e nonante."],["Mon *char* est tombé en panne.","La mia auto si è rotta."],["Je te présente ma *blonde*.","Ti presento la mia ragazza."],["On a *jasé* tout l'après-midi.","Abbiamo chiacchierato tutto il pomeriggio."],["En Suisse, quatre-vingts se dit *huitante*.","In Svizzera ottanta si dice huitante."],["À *tantôt* ! On se voit plus tard.","A tra poco! Ci vediamo dopo."]]},
+{id:"c2u6", title:"Faux amis et pièges", emoji:"⚠️",
+ grammar:{title:"Falsi amici italiano-francese", body:"Attenzione!<br><b>salir</b> = sporcare (salire → <i>monter</i>)<br><b>fermer</b> = chiudere (fermare → <i>arrêter</i>)<br><b>la cantine</b> = la mensa (cantina → <i>la cave</i>)<br><b>les parents</b> = i genitori (i parenti → <i>la famille, les proches</i>)<br><b>morbide</b> = macabro! (morbido → <i>doux, moelleux</i>)<br><b>la caméra</b> = la telecamera (camera → <i>la chambre</i>)<br><b>les confettis</b> = i coriandoli (confetti → <i>les dragées</i>)."},
+ vocab:[["salir","sporcare (≠ salire!)","sa-lìr"],["monter","salire","mon-té"],["fermer","chiudere (≠ fermare!)","fer-mé"],["arrêter","fermare","a-re-té"],["la cantine","la mensa (≠ cantina!)","kan-tìn"],["la cave","la cantina","kav"],["les parents","i genitori (≠ parenti!)","pa-ràn"],["morbide","macabro (≠ morbido!)","mor-bìd"],["doux","morbido / dolce","du"],["la chambre","la camera","sciàmbr"],["la rumeur","la diceria","rü-mör"],["les dragées","i confetti","dra-jé"]],
+ phrases:[["Ne *salis* pas ta chemise blanche !","Non sporcare la tua camicia bianca!"],["Il faut *monter* par l'escalier.","Bisogna salire per le scale."],["Le magasin *ferme* à dix-neuf heures.","Il negozio chiude alle diciannove."],["*Arrête* la voiture ici, s'il te plaît.","Ferma la macchina qui, per favore."],["Les enfants mangent à la *cantine*.","I bambini mangiano in mensa."],["Le vin est à la *cave*.","Il vino è in cantina."],["Mes *parents* habitent à Naples.","I miei genitori abitano a Napoli."],["Ce tissu est très *doux*.","Questo tessuto è molto morbido."]]}
+]}
+];
+
+// En avant ! — dialoghi interattivi (uno per unità)
+const DIALOGS = {
+a1u1:{scene:"Une rencontre au café", turns:[
+ ["T","Bonjour ! Comment allez-vous ?","Buongiorno! Come sta?"],
+ ["Y","Très bien, merci. Et vous ?","Molto bene, grazie. E lei?",["L'addition, s'il vous plaît.","Bonsoir, au revoir."]],
+ ["T","Bien aussi. Comment vous appelez-vous ?","Bene anch'io. Come si chiama?"],
+ ["Y","Je m'appelle Salvatore.","Mi chiamo Salvatore."],
+ ["T","Enchantée. D'où venez-vous ?","Piacere. Da dove viene?"],
+ ["Y","Je suis italien.","Sono italiano.",["À bientôt, merci beaucoup.","Il est trois heures."]],
+ ["T","Formidable ! Vous parlez très bien français.","Magnifico! Parla molto bene francese."],
+ ["Y","Merci, je parle un peu français.","Grazie, parlo un po' di francese.",["De rien, au revoir madame.","Pardon, où est la gare ?"]]]},
+a1u2:{scene:"Parler de la famille", turns:[
+ ["T","Vous avez une grande famille ?","Ha una famiglia numerosa?"],
+ ["Y","Oui, j'ai deux frères.","Sì, ho due fratelli.",["Non merci, pas de pain.","Oui, la maison est grande."]],
+ ["T","Et vos parents, où habitent-ils ?","E i suoi genitori, dove vivono?"],
+ ["Y","Ma mère habite à Naples.","Mia madre vive a Napoli."],
+ ["T","Et votre grand-mère ?","E sua nonna?"],
+ ["Y","Ma grand-mère habite avec mes parents.","Mia nonna vive con i miei genitori.",["Ma tante est professeur d'anglais.","Le mari de ma sœur est grand."]],
+ ["T","C'est beau ! La famille, c'est important.","Che bello! La famiglia è importante."]]},
+a1u3:{scene:"Fixer un rendez-vous", turns:[
+ ["T","Quelle heure est-il, s'il vous plaît ?","Che ora è, per favore?"],
+ ["Y","Il est trois heures de l'après-midi.","Sono le tre del pomeriggio.",["Aujourd'hui c'est lundi, merci.","J'ai dix euros."]],
+ ["T","Merci. Quel jour sommes-nous ?","Grazie. Che giorno è oggi?"],
+ ["Y","Aujourd'hui, c'est mardi.","Oggi è martedì."],
+ ["T","Vous avez cours demain ?","Ha lezione domani?"],
+ ["Y","Oui, demain j'ai cours de français.","Sì, domani ho lezione di francese.",["Non, le train part à neuf heures.","Oui, mon anniversaire est en mai."]],
+ ["T","Parfait ! À demain alors.","Perfetto! A domani allora."]]},
+a1u4:{scene:"Au restaurant", turns:[
+ ["T","Bonsoir, qu'est-ce que vous voulez manger ?","Buonasera, cosa vuole mangiare?"],
+ ["Y","Je voudrais du poisson, s'il vous plaît.","Vorrei del pesce, per favore.",["Le petit déjeuner est à huit heures.","J'aime beaucoup la cuisine."]],
+ ["T","Très bien. Et comme boisson ?","Benissimo. E da bere?"],
+ ["Y","Un verre de vin de la maison, merci.","Un bicchiere di vino della casa, grazie."],
+ ["T","Vous aimez le fromage ? Nous avons un excellent plateau.","Le piace il formaggio? Abbiamo un ottimo tagliere."],
+ ["Y","Oui, j'aime beaucoup le fromage.","Sì, mi piace molto il formaggio.",["Non, la porte est fermée.","Oui, la salle de bains est au fond."]],
+ ["T","Parfait. Autre chose ?","Perfetto. Altro?"],
+ ["Y","L'addition, s'il vous plaît.","Il conto, per favore.",["Le riz est un animal.","Bonjour, je m'appelle Anna."]]]},
+a1u5:{scene:"Visite du nouvel appartement", turns:[
+ ["T","Bienvenue ! Voici mon nouvel appartement.","Benvenuto! Ecco il mio nuovo appartamento."],
+ ["Y","Qu'il est beau ! Il a combien de pièces ?","Che bello! Quante stanze ha?",["Combien coûte le billet de train ?","À quelle heure part l'avion ?"]],
+ ["T","Il a trois pièces et deux salles de bains.","Ha tre stanze e due bagni."],
+ ["Y","La cuisine est très lumineuse.","La cucina è molto luminosa."],
+ ["T","Oui, et il y a un canapé neuf dans le salon.","Sì, e c'è un divano nuovo nel salotto."],
+ ["Y","Où est la chambre ?","Dov'è la camera da letto?",["Où est la gare ?","Quelle heure est-il maintenant ?"]],
+ ["T","En haut, à côté de la salle de bains.","Di sopra, accanto al bagno."]]},
+a1u6:{scene:"Demander son chemin", turns:[
+ ["T","Excusez-moi, je peux vous aider ? Vous semblez perdu.","Mi scusi, posso aiutarla? Sembra perso."],
+ ["Y","Oui, où est la gare, s'il vous plaît ?","Sì, dov'è la stazione, per favore?",["Oui, je voudrais un café au lait.","Oui, ma sœur est médecin."]],
+ ["T","Continuez tout droit et tournez à gauche.","Continui dritto e giri a sinistra."],
+ ["Y","C'est loin d'ici ?","È lontana da qui?"],
+ ["T","Non, c'est très près, à cinq minutes.","No, è vicinissima, a cinque minuti."],
+ ["Y","Merci beaucoup pour votre aide.","Molte grazie per il suo aiuto.",["Je n'aime pas cette place.","Le musée est fermé aujourd'hui."]],
+ ["T","De rien. Bonne journée !","Prego. Buona giornata!"]]},
+a2u1:{scene:"À la réception de l'hôtel", turns:[
+ ["T","Bonsoir, vous avez une réservation ?","Buonasera, ha una prenotazione?"],
+ ["Y","Oui, j'ai réservé une chambre double.","Sì, ho prenotato una camera doppia.",["Non, l'aéroport est loin.","Oui, ma valise est bleue."]],
+ ["T","Parfait. Votre passeport, s'il vous plaît ?","Perfetto. Il suo passaporto, per favore?"],
+ ["Y","Bien sûr, voici mon passeport.","Certo, ecco il mio passaporto."],
+ ["T","Merci. Combien de nuits restez-vous ?","Grazie. Quante notti si ferma?"],
+ ["Y","Nous allons passer une semaine à la plage.","Passeremo una settimana in spiaggia.",["Le billet coûte vingt euros.","Le train arrive en retard."]],
+ ["T","Très bien. Chambre deux cent trois, deuxième étage.","Benissimo. Camera duecentotré, secondo piano."]]},
+a2u2:{scene:"Dans un magasin de vêtements", turns:[
+ ["T","Bonjour, je peux vous aider ?","Buongiorno, posso aiutarla?"],
+ ["Y","Je cherche un cadeau pour ma sœur.","Cerco un regalo per mia sorella.",["Le petit déjeuner est compris.","Ma chambre est la deux cent trois."]],
+ ["T","Nous avons ces chemises en solde.","Abbiamo queste camicie in saldo."],
+ ["Y","Combien coûte cette chemise ?","Quanto costa questa camicia?"],
+ ["T","Vingt euros. Elle est de très bonne qualité.","Venti euro. È di ottima qualità."],
+ ["Y","Vous avez une taille plus grande ?","Ha una taglia più grande?",["Il y a une banque par ici ?","À quelle heure est le dîner ?"]],
+ ["T","Oui, voici la taille au-dessus.","Sì, ecco la taglia sopra."],
+ ["Y","Parfait, je la prends. Je peux payer par carte ?","Perfetto, la prendo. Posso pagare con la carta?",["Non merci, je regarde seulement.","Ces chaussures sont trop chères."]]]},
+a2u3:{scene:"Entretien informel", turns:[
+ ["T","Qu'est-ce que vous faites dans la vie ?","Che lavoro fa?"],
+ ["Y","Je travaille dans une entreprise italienne.","Lavoro in un'azienda italiana.",["J'ai très mal à la tête.","Le samedi, je joue au football."]],
+ ["T","Et quels sont vos horaires ?","E che orari fa?"],
+ ["Y","J'ai un horaire flexible.","Ho un orario flessibile."],
+ ["T","Ici, les réunions commencent à neuf heures. C'est possible ?","Qui le riunioni iniziano alle nove. È possibile?"],
+ ["Y","Oui, mais je ne peux pas partir avant six heures.","Sì, ma non posso uscire prima delle sei.",["Oui, mon chef est très sympa.","Non, le salaire est très bon."]],
+ ["T","Pas de problème. Nous vous rappellerons bientôt.","Nessun problema. La richiameremo presto."]]},
+a2u4:{scene:"Chez le médecin", turns:[
+ ["T","Bonjour, qu'est-ce qui vous arrive ?","Buongiorno, cosa si sente?"],
+ ["Y","J'ai très mal à la tête.","Ho molto mal di testa.",["Je voudrais un billet aller simple.","La pharmacie est fermée."]],
+ ["T","Depuis quand ? Vous avez de la fièvre ?","Da quando? Ha la febbre?"],
+ ["Y","J'ai de la fièvre depuis hier.","Ho la febbre da ieri."],
+ ["T","Ça ressemble à une grippe. Je vous fais une ordonnance.","Sembra un'influenza. Le faccio una ricetta."],
+ ["Y","Combien de comprimés par jour ?","Quante compresse al giorno?",["Où est la salle de sport ?","Combien coûte l'hôtel ?"]],
+ ["T","Deux par jour, et il faut vous reposer.","Due al giorno, e deve riposare."],
+ ["Y","Merci, docteur. Au revoir.","Grazie, dottore. Arrivederci.",["De rien, l'addition s'il vous plaît.","Oui, j'aime le football."]]]},
+a2u5:{scene:"Organiser le week-end", turns:[
+ ["T","Qu'est-ce que tu fais ce week-end ?","Cosa fai questo weekend?"],
+ ["Y","Le samedi, je joue au football.","Il sabato gioco a calcio.",["Hier, je suis allé chez le médecin.","L'entrée coûte dix euros."]],
+ ["T","Super ! Et le dimanche ?","Fantastico! E la domenica?"],
+ ["Y","Je me lève tard le dimanche.","Mi alzo tardi la domenica."],
+ ["T","Tu veux aller au cinéma ce soir ?","Vuoi andare al cinema stasera?"],
+ ["Y","Oui, à quelle heure on se retrouve ?","Sì, a che ora ci vediamo?",["Non, je ne regarde jamais la piscine.","Oui, la salle de sport est chère."]],
+ ["T","À huit heures. J'achète les entrées.","Alle otto. Compro io i biglietti."]]},
+a2u6:{scene:"Souvenirs de voyage", turns:[
+ ["T","Tu as déjà été au Canada ?","Sei mai stato in Canada?"],
+ ["Y","Non, mais l'année dernière nous avons voyagé au Maroc.","No, ma l'anno scorso abbiamo viaggiato in Marocco.",["Oui, demain j'ai une réunion.","Non, la semaine a sept jours."]],
+ ["T","Intéressant ! Qu'est-ce que tu as fait là-bas ?","Interessante! Cosa hai fatto lì?"],
+ ["Y","J'ai connu beaucoup de gens sympas.","Ho conosciuto molta gente simpatica."],
+ ["T","Et quand est-ce que tu es rentré ?","E quando sei tornato?"],
+ ["Y","Je suis rentré il y a deux mois.","Sono tornato due mesi fa.",["Je suis né en mille neuf cent quatre-vingt-dix.","Je n'ai pas encore fini le livre."]],
+ ["T","Il faudra tout me raconter un jour !","Dovrai raccontarmi tutto un giorno!"]]},
+b1u1:{scene:"Souvenirs et confidences", turns:[
+ ["T","Où est-ce que tu habitais quand tu étais jeune ?","Dove vivevi quando eri giovane?"],
+ ["Y","Quand j'étais jeune, j'habitais à Lyon.","Quando ero giovane, vivevo a Lione.",["Demain, j'irai à Lyon.","J'habite à Lyon en ce moment."]],
+ ["T","Et comment as-tu rencontré ta femme ?","E come hai conosciuto tua moglie?"],
+ ["Y","Nous sommes tombés amoureux au premier regard.","Ci innamorammo a prima vista."],
+ ["T","Comme c'est romantique ! Vous vous disputez parfois ?","Che romantico! Litigate a volte?"],
+ ["Y","Avant, on se disputait beaucoup, maintenant non.","Prima litigavamo molto, ora no.",["Le mariage était dans une église.","Mon ami est très jaloux."]],
+ ["T","La confiance, c'est la base de tout.","La fiducia è la base di tutto."]]},
+b1u2:{scene:"Problèmes techniques", turns:[
+ ["T","Tu peux m'envoyer le rapport ?","Puoi mandarmi il rapporto?"],
+ ["Y","Oui, je t'envoie le fichier par mail ?","Sì, ti mando il file per email?",["Non, les infos sont mauvaises.","Oui, l'écran est neuf."]],
+ ["T","Parfait. Tu l'as bien enregistré ?","Perfetto. L'hai salvato bene?"],
+ ["Y","Je l'ai enregistré sur le bureau.","L'ho salvato sul desktop."],
+ ["T","Génial. Des problèmes avec le nouvel ordinateur ?","Ottimo. Problemi col computer nuovo?"],
+ ["Y","L'écran s'est bloqué.","Lo schermo si è bloccato.",["J'ai effacé le mot de passe de la maison.","Les infos sont en ligne."]],
+ ["T","Redémarre-le et change le mot de passe.","Riavvialo e cambia la password."]]},
+b1u3:{scene:"Débat sur l'environnement", turns:[
+ ["T","Tu crois qu'on recycle assez ?","Credi che ricicliamo abbastanza?"],
+ ["Y","Non, nous devons recycler le plastique et le verre.","No, dobbiamo riciclare la plastica e il vetro.",["Oui, la forêt est près du fleuve.","Non, l'énergie est renouvelable."]],
+ ["T","C'est vrai. La pollution empire chaque année.","È vero. L'inquinamento peggiora ogni anno."],
+ ["Y","Il faudra prendre des mesures urgentes.","Bisognerà prendere misure urgenti."],
+ ["T","Qu'est-ce qu'on fera à l'avenir, à ton avis ?","Cosa faremo in futuro, secondo te?"],
+ ["Y","Nous utiliserons des énergies renouvelables.","Useremo energie rinnovabili.",["L'incendie a détruit la forêt hier.","La sécheresse touche le sud."]],
+ ["T","J'espère que tu as raison.","Spero tu abbia ragione."]]},
+b1u4:{scene:"Rêves et projets", turns:[
+ ["T","Quel est ton but cette année ?","Qual è il tuo obiettivo quest'anno?"],
+ ["Y","Mon but est de parler français couramment.","Il mio obiettivo è parlare francese fluentemente.",["L'échec vient avec l'effort.","Hier, j'ai réussi à déménager."]],
+ ["T","Très bien ! Et tu aimerais vivre à l'étranger ?","Ottimo! E ti piacerebbe vivere all'estero?"],
+ ["Y","J'aimerais vivre à l'étranger.","Mi piacerebbe vivere all'estero."],
+ ["T","On m'a proposé un travail à Montréal. Tu ferais quoi, toi ?","Mi hanno proposto un lavoro a Montréal. Tu cosa faresti?"],
+ ["Y","À ta place, j'accepterais l'offre.","Al posto tuo, accetterei l'offerta.",["Je n'essaie jamais d'améliorer.","La réussite est un échec."]],
+ ["T","Tu as raison. Je vais essayer !","Hai ragione. Ci proverò!"]]},
+b1u5:{scene:"Souhaits et espoirs", turns:[
+ ["T","Demain, je pars en voyage au Sénégal.","Domani parto per un viaggio in Senegal."],
+ ["Y","J'espère que tu feras bon voyage.","Spero che tu faccia buon viaggio.",["Je doute que le Sénégal existe.","Je doute que demain soit lundi."]],
+ ["T","Merci. Tu viens à ma fête de départ ?","Grazie. Vieni alla mia festa d'addio?"],
+ ["Y","Il est possible que j'aille au concert vendredi.","È possibile che io vada al concerto venerdì."],
+ ["T","Viens ! Je veux que tu viennes à la fête.","Vieni! Voglio che tu venga alla festa."],
+ ["Y","D'accord. Quand tu arrives, appelle-moi.","Va bene. Quando arrivi, chiamami.",["Je souhaite que tu ne viennes jamais.","Il est possible que ce soit tard hier."]],
+ ["T","Bien sûr ! J'espère qu'il fera beau.","Certo! Spero che farà bello."]]},
+b1u6:{scene:"Découvrir les habitudes", turns:[
+ ["T","Tu sais à quelle heure on dîne en France ?","Sai a che ora si cena in Francia?"],
+ ["Y","En France, on dîne vers vingt heures.","In Francia si cena verso le venti.",["La baguette est un plat typique.","On mange la sieste à deux heures."]],
+ ["T","Exact ! Et où est-ce qu'on achète le pain ?","Esatto! E dove si compra il pane?"],
+ ["Y","On achète le pain à la boulangerie.","Il pane si compra in panetteria."],
+ ["T","Et quelle habitude tu préfères ?","E quale abitudine preferisci?"],
+ ["Y","J'aime prendre un café en terrasse.","Mi piace prendere un caffè al tavolino fuori.",["Le patrimoine est un plat.","La bande dessinée se mange."]],
+ ["T","Oui, rester en terrasse à discuter, c'est le meilleur !","Sì, stare fuori a chiacchierare è il meglio!"]]},
+b2u1:{scene:"Nouvelles de l'entreprise", turns:[
+ ["T","Tu es au courant ? Il y a des changements dans l'entreprise.","Hai saputo? Ci sono cambiamenti in azienda."],
+ ["Y","Oui, l'entreprise a embauché dix personnes.","Sì, l'azienda ha assunto dieci persone.",["Oui, la grève a fini en 1990.","Non, mon CV est très court."]],
+ ["T","Et Marie a obtenu une promotion.","E Marie ha ottenuto una promozione."],
+ ["Y","Elle le mérite, elle travaille énormément.","Se la merita, lavora tantissimo."],
+ ["T","Tu n'avais pas pensé à changer de poste, toi ?","Tu non avevi pensato di cambiare posizione?"],
+ ["Y","Je pense à démissionner pour créer ma boîte.","Penso di dimettermi per creare la mia azienda.",["Je préfère le licenciement immédiat.","La formation dure sept heures."]],
+ ["T","Quel courage ! Quant au salaire, réfléchis bien.","Che coraggio! Quanto allo stipendio, pensaci bene."]]},
+b2u2:{scene:"Un débat animé", turns:[
+ ["T","Pour moi, le télétravail c'est l'avenir. Qu'en penses-tu ?","Per me il telelavoro è il futuro. Che ne pensi?"],
+ ["Y","À mon avis, c'est une erreur.","Secondo me, è un errore.",["Il va sans dire qu'il pleut.","La position est un sport."]],
+ ["T","Sérieusement ? Mais c'est tellement pratique !","Sul serio? Ma è comodissimo!"],
+ ["Y","D'un côté tu as raison, de l'autre non.","Da un lato hai ragione, dall'altro no."],
+ ["T","Alors vas-y, convaincs-moi.","Allora dai, convincimi."],
+ ["Y","Je voudrais nuancer ce que j'ai dit.","Vorrei precisare quello che ho detto.",["Je ne veux pas défendre le désaccord.","Tes arguments me convainquent toujours."]],
+ ["T","Tu as soulevé une question intéressante, je l'admets.","Hai sollevato una questione interessante, lo ammetto."]]},
+b2u3:{scene:"Et si on était riches ?", turns:[
+ ["T","Qu'est-ce que tu ferais si tu gagnais au loto ?","Cosa faresti se vincessi alla lotteria?"],
+ ["Y","Si j'étais riche, je ferais le tour du monde.","Se fossi ricco, farei il giro del mondo.",["Si je suis riche, je fais le tour hier.","Quand j'étais riche, je ferai le tour."]],
+ ["T","Moi aussi ! Et tu apprendrais quelque chose de nouveau ?","Anch'io! E impareresti qualcosa di nuovo?"],
+ ["Y","Si j'avais plus de temps, j'apprendrais une autre langue.","Se avessi più tempo, imparerei un'altra lingua."],
+ ["T","Hier, j'ai vu une offre de vols pas chers, mais elle a disparu.","Ieri ho visto un'offerta di voli economici, ma è sparita."],
+ ["Y","Si j'avais su, j'aurais acheté le billet.","Se avessi saputo, avrei comprato il biglietto.",["Je l'ai trouvé par pur hasard.","Je ne risquerais pas autant d'argent."]],
+ ["T","La prochaine fois, je te préviens tout de suite !","La prossima volta ti avviso subito!"]]},
+b2u4:{scene:"Commenter les nouvelles", turns:[
+ ["T","Tu as lu les infos ce matin ?","Hai letto le notizie stamattina?"],
+ ["Y","Oui, le gouvernement a adopté une nouvelle loi.","Sì, il governo ha adottato una nuova legge.",["Oui, mon voisin a acheté un char.","Non, le sondage est une danse."]],
+ ["T","Et qu'est-ce que les gens en disent ?","E cosa ne dice la gente?"],
+ ["Y","Selon le sondage, la majorité est pour.","Secondo il sondaggio, la maggioranza è a favore."],
+ ["T","Tu iras à la manifestation samedi ?","Andrai alla manifestazione sabato?"],
+ ["Y","J'ai dit que je viendrais à la manifestation.","Ho detto che sarei venuto alla manifestazione.",["Les élections ont eu lieu en 1800.","Le chômage est monté au ciel."]],
+ ["T","Parfait, on se voit là-bas alors.","Perfetto, ci vediamo lì allora."]]},
+b2u5:{scene:"Conseils contre le stress", turns:[
+ ["T","Ces derniers temps, je suis épuisé par le travail.","Ultimamente sono esausto per il lavoro."],
+ ["Y","Ne t'inquiète pas autant pour le travail.","Non preoccuparti tanto per il lavoro.",["Inquiète-toi beaucoup plus, c'est mieux.","Le stress est un bon ami."]],
+ ["T","J'essaie, mais je dors très mal.","Ci provo, ma dormo malissimo."],
+ ["Y","Le stress nuit à la qualité du sommeil.","Lo stress nuoce alla qualità del sonno."],
+ ["T","Et qu'est-ce que tu me conseilles de faire ?","E cosa mi consigli di fare?"],
+ ["Y","Respire profondément et détends-toi.","Respira profondamente e rilassati.",["Mange plus de sucre le soir.","Arrête de t'entraîner pour toujours."]],
+ ["T","Tu as raison. Je commence dès demain.","Hai ragione. Comincio da domani."]]},
+b2u6:{scene:"Entre expressions", turns:[
+ ["T","Quelle journée ! Il pleut des cordes.","Che giornata! Piove a dirotto."],
+ ["Y","Et moi, j'en ai marre de ce temps.","E io ne ho abbastanza di questo tempo.",["Et moi, je suis un poisson sous la pluie.","Le parapluie coûte un cheveu."]],
+ ["T","Comment s'est passé ton examen d'hier ?","Com'è andato il tuo esame di ieri?"],
+ ["Y","C'était du gâteau, franchement.","È stata una passeggiata, sinceramente."],
+ ["T","Félicitations ! Moi, par contre, j'ai mis les pieds dans le plat en réunion.","Congratulazioni! Io invece ho fatto una gaffe in riunione."],
+ ["Y","Sérieux ? Ou tu me fais marcher ?","Davvero? O mi stai prendendo in giro?",["Ton chat a le cafard aussi ?","Le proverbe te fait mal ?"]],
+ ["T","Sérieux… il faut que je me reprenne !","Davvero... devo riprendermi!"]]},
+c1u1:{scene:"Appel téléphonique formel", turns:[
+ ["T","Secrétariat du master, bonjour. Que puis-je pour vous ?","Segreteria del master, buongiorno. In cosa posso aiutarla?"],
+ ["Y","Je souhaiterais solliciter des informations sur le cours.","Vorrei richiedere informazioni sul corso.",["Salut mec, passe-moi le cours.","Je t'embrasse très fort."]],
+ ["T","Bien sûr. Le délai d'inscription expire vendredi.","Certamente. Il termine d'iscrizione scade venerdì."],
+ ["Y","Pourriez-vous me confirmer le rendez-vous ?","Potrebbe confermarmi l'appuntamento?"],
+ ["T","Confirmé pour jeudi à dix heures. Autre chose ?","Confermato per giovedì alle dieci. Altro?"],
+ ["Y","Je vous remercie par avance de votre attention.","La ringrazio anticipatamente per l'attenzione.",["Ouais, super, à plus.","Je joins ma maison au mail."]],
+ ["T","Je vous en prie. Je reste à votre disposition.","Prego. Resto a sua disposizione."]]},
+c1u2:{scene:"Analyse de marché", turns:[
+ ["T","Tu as vu les résultats du trimestre ?","Hai visto i risultati del trimestre?"],
+ ["Y","Oui, les bénéfices ont dépassé les attentes.","Sì, i profitti hanno superato le aspettative.",["Oui, la bourse est un marché aux fruits.","Non, les actions sont des films."]],
+ ["T","Impressionnant, avec l'inflation qu'on a.","Impressionante, con l'inflazione che abbiamo."],
+ ["Y","Le chiffre d'affaires a progressé de dix pour cent.","Il fatturato è cresciuto del dieci per cento."],
+ ["T","Et qu'est-ce que tu recommandes pour l'année prochaine ?","E cosa raccomandi per il prossimo anno?"],
+ ["Y","À long terme, l'investissement sera rentable.","A lungo termine, l'investimento sarà redditizio.",["Il faut dépenser tout le budget aujourd'hui.","La dette est un bénéfice."]],
+ ["T","D'accord. Ajustons le budget annuel.","D'accordo. Aggiustiamo il bilancio annuale."]]},
+c1u3:{scene:"Au laboratoire", turns:[
+ ["T","Comment avance le projet de recherche ?","Come va il progetto di ricerca?"],
+ ["Y","Les données confirment l'hypothèse initiale.","I dati confermano l'ipotesi iniziale.",["La théorie est un tableau célèbre.","La découverte a mangé la preuve."]],
+ ["T","Excellent. Et l'essai clinique ?","Eccellente. E la sperimentazione clinica?"],
+ ["Y","Le vaccin a passé tous les essais cliniques.","Il vaccino ha superato tutte le sperimentazioni."],
+ ["T","Il nous faut du monde en plus dans l'équipe.","Ci serve altra gente nel team."],
+ ["Y","Ils cherchent des chercheurs qui maîtrisent l'anglais.","Cercano ricercatori che padroneggino l'inglese.",["Je cherche une donnée que je connais déjà.","Le développement est du passé."]],
+ ["T","Publie l'annonce. Il faudra vérifier chaque candidature.","Pubblica l'annuncio. Bisognerà verificare ogni candidatura."]]},
+c1u4:{scene:"Des nouvelles d'un ami", turns:[
+ ["T","Ça fait longtemps ! Tu es toujours à Paris ?","Quanto tempo! Sei ancora a Parigi?"],
+ ["Y","Oui, je suis en train de chercher un nouvel appartement.","Sì, sto cercando un nuovo appartamento.",["Oui, j'ai arrêté de vivre à Paris.","Oui, je suis sur le point de naître."]],
+ ["T","Et le travail ? Toujours dans la même boîte ?","E il lavoro? Sempre nella stessa azienda?"],
+ ["Y","Il continue à travailler dans la même entreprise.","Continua a lavorare nella stessa azienda."],
+ ["T","Au fait, tu ne fumes plus ?","A proposito, non fumi più?"],
+ ["Y","J'ai arrêté de fumer il y a un mois.","Ho smesso di fumare un mese fa.",["Je recommence à fumer chaque matin.","Je me mets à fumer tout de suite."]],
+ ["T","Bravo ! Moi, je viens de m'inscrire à la salle de sport.","Bravo! Io mi sono appena iscritto in palestra."]]},
+c1u5:{scene:"À la sortie de l'exposition", turns:[
+ ["T","Qu'est-ce que tu as pensé de l'exposition ?","Cosa ne pensi della mostra?"],
+ ["Y","Ce tableau est un véritable chef-d'œuvre.","Questo quadro è un autentico capolavoro.",["Le peintre est un personnage de roman.","L'entrée dépeint le style."]],
+ ["T","N'est-ce pas ? Ça m'a beaucoup ému.","Vero? Mi ha emozionato molto."],
+ ["Y","Son style est sobre mais émouvant.","Il suo stile è sobrio ma commovente."],
+ ["T","Tu as lu le roman sur sa vie ?","Hai letto il romanzo sulla sua vita?"],
+ ["Y","L'intrigue est complexe mais fascinante.","La trama è complessa ma affascinante.",["Le tableau a écrit un roman.","La critique a peint l'exposition."]],
+ ["T","La critique l'a salué, à juste titre.","La critica l'ha elogiato, a ragione."]]},
+c1u6:{scene:"Entre collègues, en toute confiance", turns:[
+ ["T","Salut ! Alors, ce nouveau boulot ?","Ciao! Allora, questo nuovo lavoro?"],
+ ["Y","Ce boulot me plaît beaucoup.","Questo lavoro mi piace molto.",["Je vous remercie de votre attention, monsieur.","Veuillez trouver ci-joint ma demande."]],
+ ["T","Trop bien ! Et ça paie correctement ?","Che figo! E pagano bene?"],
+ ["Y","J'ai pas de fric avant la fin du mois.","Non ho soldi fino a fine mese."],
+ ["T","Haha, comme tout le monde. On se voit samedi ?","Ahah, come tutti. Ci vediamo sabato?"],
+ ["Y","Ouais, j'ai envie d'une bière bien fraîche.","Sì, ho voglia di una birra fresca.",["Cher monsieur, j'accepte le rendez-vous.","Quelle corvée, la bière."]],
+ ["T","Génial ! Tu vas kiffer le nouveau bar.","Fantastico! Adorerai il nuovo locale."]]},
+c2u1:{scene:"Salon littéraire", turns:[
+ ["T","Tu as remarqué l'erreur du traducteur à la conférence ?","Hai notato l'errore del traduttore alla conferenza?"],
+ ["Y","Je ne m'en suis aperçu qu'hier.","Me ne sono accorto solo ieri.",["Je n'abhorre pas les erreurs limpides.","L'erreur est décédée à l'aube."]],
+ ["T","On dit que le maître est très âgé maintenant.","Dicono che il maestro sia ormai molto anziano."],
+ ["Y","Il se languit des étés de son enfance.","Si strugge per le estati della sua infanzia."],
+ ["T","Et tu crois que la situation va s'améliorer ?","E credi che la situazione migliorerà?"],
+ ["Y","On entrevoit une sortie de crise.","Si intravede una via d'uscita dalla crisi.",["Le changement sera insolite et inébranlable hier.","Une lumière ténue convoite le destin."]],
+ ["T","Oui, même si le changement sera progressif.","Sì, anche se il cambiamento sarà graduale."]]},
+c2u2:{scene:"Sagesse populaire", turns:[
+ ["T","J'ai enfin fini ma thèse… avec trois ans de retard !","Ho finalmente finito la tesi... con tre anni di ritardo!"],
+ ["Y","Mieux vaut tard que jamais.","Meglio tardi che mai.",["L'habit fait toujours le moine.","À cheval donné, mauvaise mine."]],
+ ["T","Le jury m'a posé des questions très dures, mais j'ai réussi et trouvé un travail le même jour.","La commissione mi ha fatto domande durissime, ma ho superato e trovato lavoro lo stesso giorno."],
+ ["Y","Tu as fait d'une pierre deux coups.","Hai preso due piccioni con una fava."],
+ ["T","Même si le salaire n'est pas terrible, pour être honnête.","Anche se lo stipendio non è granché, a essere onesti."],
+ ["Y","Après la pluie, le beau temps.","Dopo la pioggia, il sereno.",["Loin des yeux, loin du salaire.","Chacun voit son salaire à sa porte."]],
+ ["T","C'est vrai. Qui vivra verra !","È vero. Chi vivrà vedrà!"]]},
+c2u3:{scene:"Au cabinet juridique", turns:[
+ ["T","Vous avez relu le projet d'accord ?","Ha riletto la bozza dell'accordo?"],
+ ["Y","La clause trois fixe les conditions de paiement.","La clausola tre stabilisce le condizioni di pagamento.",["Le juge est le soussigné.","Le jugement cuisine le contrat."]],
+ ["T","Et si l'une des parties ne respecte pas l'accord ?","E se una delle parti non rispetta l'accordo?"],
+ ["Y","La partie qui enfreint le contrat devra payer une indemnité.","La parte che viola il contratto dovrà pagare un risarcimento."],
+ ["T","Quel droit s'applique en cas de litige ?","Quale diritto si applica in caso di controversia?"],
+ ["Y","Sauf clause contraire, le droit français s'applique.","Salvo patto contrario, si applica il diritto francese.",["Le délai légal est une clause du juge.","Le recours a signé le jugement hier."]],
+ ["T","Parfait. Le contrat entrera en vigueur le premier janvier.","Perfetto. Il contratto entrerà in vigore il primo gennaio."]]},
+c2u4:{scene:"Clôture d'un colloque", turns:[
+ ["T","Que pensez-vous de la dernière intervention ?","Cosa pensa dell'ultimo intervento?"],
+ ["Y","Il convient de souligner la qualité du travail.","Va sottolineata la qualità del lavoro.",["Sous prétexte de rien, je m'en vais.","Le colloque va sans dire chaque jour."]],
+ ["T","Je suis d'accord, malgré quelques points faibles.","Concordo, nonostante alcuni punti deboli."],
+ ["Y","Néanmoins, des questions restent à résoudre.","Nondimeno, restano questioni da risolvere."],
+ ["T","Et le résultat du vote du comité ?","E il risultato del voto del comitato?"],
+ ["Y","Par conséquent, la proposition est rejetée.","Di conseguenza, la proposta è respinta.",["Sciemment, la proposition a gagné hier.","Désormais, j'approuve le passé."]],
+ ["T","En fin de compte, c'était le plus raisonnable.","In fin dei conti, era la cosa più ragionevole."]]},
+c2u5:{scene:"À Montréal", turns:[
+ ["T","Salut ! T'es italien, toi ? Quel bel accent !","Ciao! Sei italiano? Che bell'accento!"],
+ ["Y","Merci ! On va magasiner en fin de semaine ?","Grazie! Andiamo a fare shopping nel weekend?",["Merci ! Vous êtes le soussigné ?","Merci ! Septante et nonante, monsieur."]],
+ ["T","Bonne idée ! Je passe te chercher avec mon char.","Ottima idea! Passo a prenderti con la mia auto."],
+ ["Y","Parfait. Mon char est tombé en panne.","Perfetto. La mia auto si è rotta."],
+ ["T","Pas de souci. Après, on ira souper avec ma blonde.","Nessun problema. Dopo andremo a cena con la mia ragazza."],
+ ["Y","Super, on a jasé tout l'après-midi la dernière fois.","Fantastico, abbiamo chiacchierato tutto il pomeriggio l'ultima volta.",["Le GSM est une danse belge.","Huitante boulangeries sont fermées."]],
+ ["T","Exact ! À tantôt alors !","Esatto! A tra poco allora!"]]},
+c2u6:{scene:"Pièges linguistiques à table", turns:[
+ ["T","Tu peux me passer le beurre, s'il te plaît ?","Mi passi il burro, per favore?"],
+ ["Y","Bien sûr. Attention, ne salis pas ta chemise !","Certo. Attento, non sporcarti la camicia!",["Bien sûr. Le morbide est sur la table !","Bien sûr. La cantine est dans le vin !"]],
+ ["T","Merci. Tu sais que mes parents viennent dîner ce soir ?","Grazie. Sai che i miei genitori vengono a cena stasera?"],
+ ["Y","Super ! Le vin est à la cave.","Fantastico! Il vino è in cantina."],
+ ["T","Parfait. Bon, on y va ? Le magasin ferme bientôt.","Perfetto. Bene, andiamo? Il negozio chiude presto."],
+ ["Y","Oui, arrête la voiture devant l'entrée.","Sì, ferma la macchina davanti all'ingresso.",["Oui, ferme la voiture qui monte.","Oui, la caméra dort dans la chambre."]],
+ ["T","D'accord. Ce tissu est vraiment doux, bravo pour le cadeau !","D'accordo. Questo tessuto è morbidissimo, bravo per il regalo!"]]}
+};
+
+// En avant ! — banca verbi: 2 verbi per unità, tempo verbale in progressione
+// forms: je, tu, il/elle, nous, vous, ils/elles (salvo "persons" custom)
+const VERBS = {
+a1u1:{title:"Présent de l'indicatif", verbs:[
+ {inf:"être", it:"essere", forms:["je suis","tu es","il est","nous sommes","vous êtes","ils sont"]},
+ {inf:"s'appeler", it:"chiamarsi", forms:["je m'appelle","tu t'appelles","il s'appelle","nous nous appelons","vous vous appelez","ils s'appellent"]}]},
+a1u2:{title:"Présent de l'indicatif", verbs:[
+ {inf:"avoir", it:"avere", forms:["j'ai","tu as","il a","nous avons","vous avez","ils ont"]},
+ {inf:"habiter", it:"abitare", forms:["j'habite","tu habites","il habite","nous habitons","vous habitez","ils habitent"]}]},
+a1u3:{title:"Présent (regolari -er / -ir)", verbs:[
+ {inf:"parler", it:"parlare", forms:["je parle","tu parles","il parle","nous parlons","vous parlez","ils parlent"]},
+ {inf:"finir", it:"finire", forms:["je finis","tu finis","il finit","nous finissons","vous finissez","ils finissent"]}]},
+a1u4:{title:"Présent de l'indicatif", verbs:[
+ {inf:"vouloir", it:"volere", forms:["je veux","tu veux","il veut","nous voulons","vous voulez","ils veulent"]},
+ {inf:"boire", it:"bere", forms:["je bois","tu bois","il boit","nous buvons","vous buvez","ils boivent"]}]},
+a1u5:{title:"Présent de l'indicatif", verbs:[
+ {inf:"faire", it:"fare", forms:["je fais","tu fais","il fait","nous faisons","vous faites","ils font"]},
+ {inf:"ouvrir", it:"aprire", forms:["j'ouvre","tu ouvres","il ouvre","nous ouvrons","vous ouvrez","ils ouvrent"]}]},
+a1u6:{title:"Présent de l'indicatif", verbs:[
+ {inf:"aller", it:"andare", forms:["je vais","tu vas","il va","nous allons","vous allez","ils vont"]},
+ {inf:"venir", it:"venire", forms:["je viens","tu viens","il vient","nous venons","vous venez","ils viennent"]}]},
+a2u1:{title:"Présent (partire e arrivare)", verbs:[
+ {inf:"partir", it:"partire", forms:["je pars","tu pars","il part","nous partons","vous partez","ils partent"]},
+ {inf:"arriver", it:"arrivare", forms:["j'arrive","tu arrives","il arrive","nous arrivons","vous arrivez","ils arrivent"]}]},
+a2u2:{title:"Présent de l'indicatif", verbs:[
+ {inf:"pouvoir", it:"potere", forms:["je peux","tu peux","il peut","nous pouvons","vous pouvez","ils peuvent"]},
+ {inf:"acheter", it:"comprare", forms:["j'achète","tu achètes","il achète","nous achetons","vous achetez","ils achètent"]}]},
+a2u3:{title:"Présent de l'indicatif", verbs:[
+ {inf:"devoir", it:"dovere", forms:["je dois","tu dois","il doit","nous devons","vous devez","ils doivent"]},
+ {inf:"prendre", it:"prendere", forms:["je prends","tu prends","il prend","nous prenons","vous prenez","ils prennent"]}]},
+a2u4:{title:"Passé composé (con AVOIR)", verbs:[
+ {inf:"manger", it:"mangiare", forms:["j'ai mangé","tu as mangé","il a mangé","nous avons mangé","vous avez mangé","ils ont mangé"]},
+ {inf:"finir", it:"finire", forms:["j'ai fini","tu as fini","il a fini","nous avons fini","vous avez fini","ils ont fini"]}]},
+a2u5:{title:"Présent (riflessivi)", verbs:[
+ {inf:"se lever", it:"alzarsi", forms:["je me lève","tu te lèves","il se lève","nous nous levons","vous vous levez","ils se lèvent"]},
+ {inf:"jouer", it:"giocare", forms:["je joue","tu joues","il joue","nous jouons","vous jouez","ils jouent"]}]},
+a2u6:{title:"Passé composé (con ÊTRE)", verbs:[
+ {inf:"aller", it:"andare", forms:["je suis allé","tu es allé","il est allé","nous sommes allés","vous êtes allés","ils sont allés"]},
+ {inf:"venir", it:"venire", forms:["je suis venu","tu es venu","il est venu","nous sommes venus","vous êtes venus","ils sont venus"]}]},
+b1u1:{title:"Imparfait", verbs:[
+ {inf:"habiter", it:"abitare", forms:["j'habitais","tu habitais","il habitait","nous habitions","vous habitiez","ils habitaient"]},
+ {inf:"être", it:"essere", forms:["j'étais","tu étais","il était","nous étions","vous étiez","ils étaient"]}]},
+b1u2:{title:"Passé composé (participi irregolari)", verbs:[
+ {inf:"voir", it:"vedere", forms:["j'ai vu","tu as vu","il a vu","nous avons vu","vous avez vu","ils ont vu"]},
+ {inf:"prendre", it:"prendere", forms:["j'ai pris","tu as pris","il a pris","nous avons pris","vous avez pris","ils ont pris"]}]},
+b1u3:{title:"Futur simple", verbs:[
+ {inf:"parler", it:"parlare", forms:["je parlerai","tu parleras","il parlera","nous parlerons","vous parlerez","ils parleront"]},
+ {inf:"avoir", it:"avere", forms:["j'aurai","tu auras","il aura","nous aurons","vous aurez","ils auront"]}]},
+b1u4:{title:"Conditionnel présent", verbs:[
+ {inf:"aimer", it:"amare / piacere", forms:["j'aimerais","tu aimerais","il aimerait","nous aimerions","vous aimeriez","ils aimeraient"]},
+ {inf:"pouvoir", it:"potere", forms:["je pourrais","tu pourrais","il pourrait","nous pourrions","vous pourriez","ils pourraient"]}]},
+b1u5:{title:"Subjonctif présent", verbs:[
+ {inf:"parler", it:"parlare", forms:["que je parle","que tu parles","qu'il parle","que nous parlions","que vous parliez","qu'ils parlent"]},
+ {inf:"être", it:"essere", forms:["que je sois","que tu sois","qu'il soit","que nous soyons","que vous soyez","qu'ils soient"]}]},
+b1u6:{title:"Subjonctif présent (irregolari)", verbs:[
+ {inf:"aller", it:"andare", forms:["que j'aille","que tu ailles","qu'il aille","que nous allions","que vous alliez","qu'ils aillent"]},
+ {inf:"faire", it:"fare", forms:["que je fasse","que tu fasses","qu'il fasse","que nous fassions","que vous fassiez","qu'ils fassent"]}]},
+b2u1:{title:"Futur simple (irregolari)", verbs:[
+ {inf:"être", it:"essere", forms:["je serai","tu seras","il sera","nous serons","vous serez","ils seront"]},
+ {inf:"faire", it:"fare", forms:["je ferai","tu feras","il fera","nous ferons","vous ferez","ils feront"]}]},
+b2u2:{title:"Subjonctif présent", verbs:[
+ {inf:"prendre", it:"prendere", forms:["que je prenne","que tu prennes","qu'il prenne","que nous prenions","que vous preniez","qu'ils prennent"]},
+ {inf:"venir", it:"venire", forms:["que je vienne","que tu viennes","qu'il vienne","que nous venions","que vous veniez","qu'ils viennent"]}]},
+b2u3:{title:"Imparfait e conditionnel (ipotesi)", verbs:[
+ {inf:"avoir (imparfait)", it:"avere", forms:["j'avais","tu avais","il avait","nous avions","vous aviez","ils avaient"]},
+ {inf:"faire (conditionnel)", it:"fare", forms:["je ferais","tu ferais","il ferait","nous ferions","vous feriez","ils feraient"]}]},
+b2u4:{title:"Plus-que-parfait", verbs:[
+ {inf:"voir", it:"vedere", forms:["j'avais vu","tu avais vu","il avait vu","nous avions vu","vous aviez vu","ils avaient vu"]},
+ {inf:"dire", it:"dire", forms:["j'avais dit","tu avais dit","il avait dit","nous avions dit","vous aviez dit","ils avaient dit"]}]},
+b2u5:{title:"Impératif", verbs:[
+ {inf:"faire", it:"fare", persons:["(tu)","(nous)","(vous)","être (tu)","avoir (tu)","savoir (tu)"], forms:["fais","faisons","faites","sois","aie","sache"]},
+ {inf:"prendre", it:"prendere", persons:["(tu)","(nous)","(vous)","aller (tu)","venir (tu)","dire (tu)"], forms:["prends","prenons","prenez","va","viens","dis"]}]},
+b2u6:{title:"Conditionnel (irregolari)", verbs:[
+ {inf:"venir", it:"venire", forms:["je viendrais","tu viendrais","il viendrait","nous viendrions","vous viendriez","ils viendraient"]},
+ {inf:"devoir", it:"dovere", forms:["je devrais","tu devrais","il devrait","nous devrions","vous devriez","ils devraient"]}]},
+c1u1:{title:"Futur simple (irregolari II)", verbs:[
+ {inf:"venir", it:"venire", forms:["je viendrai","tu viendras","il viendra","nous viendrons","vous viendrez","ils viendront"]},
+ {inf:"voir", it:"vedere", forms:["je verrai","tu verras","il verra","nous verrons","vous verrez","ils verront"]}]},
+c1u2:{title:"Subjonctif passé", verbs:[
+ {inf:"finir", it:"finire", forms:["que j'aie fini","que tu aies fini","qu'il ait fini","que nous ayons fini","que vous ayez fini","qu'ils aient fini"]},
+ {inf:"faire", it:"fare", forms:["que j'aie fait","que tu aies fait","qu'il ait fait","que nous ayons fait","que vous ayez fait","qu'ils aient fait"]}]},
+c1u3:{title:"Subjonctif présent (altri irregolari)", verbs:[
+ {inf:"pouvoir", it:"potere", forms:["que je puisse","que tu puisses","qu'il puisse","que nous puissions","que vous puissiez","qu'ils puissent"]},
+ {inf:"savoir", it:"sapere", forms:["que je sache","que tu saches","qu'il sache","que nous sachions","que vous sachiez","qu'ils sachent"]}]},
+c1u4:{title:"Passé simple (letterario)", verbs:[
+ {inf:"parler", it:"parlare", forms:["je parlai","tu parlas","il parla","nous parlâmes","vous parlâtes","ils parlèrent"]},
+ {inf:"faire", it:"fare", forms:["je fis","tu fis","il fit","nous fîmes","vous fîtes","ils firent"]}]},
+c1u5:{title:"Passé simple (être e avoir)", verbs:[
+ {inf:"être", it:"essere", forms:["je fus","tu fus","il fut","nous fûmes","vous fûtes","ils furent"]},
+ {inf:"avoir", it:"avere", forms:["j'eus","tu eus","il eut","nous eûmes","vous eûtes","ils eurent"]}]},
+c1u6:{title:"Conditionnel passé", verbs:[
+ {inf:"faire", it:"fare", forms:["j'aurais fait","tu aurais fait","il aurait fait","nous aurions fait","vous auriez fait","ils auraient fait"]},
+ {inf:"aller", it:"andare", forms:["je serais allé","tu serais allé","il serait allé","nous serions allés","vous seriez allés","ils seraient allés"]}]},
+c2u1:{title:"Passé simple (verbi rari)", verbs:[
+ {inf:"naître", it:"nascere", forms:["je naquis","tu naquis","il naquit","nous naquîmes","vous naquîtes","ils naquirent"]},
+ {inf:"vivre", it:"vivere", forms:["je vécus","tu vécus","il vécut","nous vécûmes","vous vécûtes","ils vécurent"]}]},
+c2u2:{title:"Imparfait du subjonctif (letterario)", verbs:[
+ {inf:"parler", it:"parlare", forms:["que je parlasse","que tu parlasses","qu'il parlât","que nous parlassions","que vous parlassiez","qu'ils parlassent"]},
+ {inf:"être", it:"essere", forms:["que je fusse","que tu fusses","qu'il fût","que nous fussions","que vous fussiez","qu'ils fussent"]}]},
+c2u3:{title:"Passé antérieur (giuridico-letterario)", verbs:[
+ {inf:"faire", it:"fare", forms:["j'eus fait","tu eus fait","il eut fait","nous eûmes fait","vous eûtes fait","ils eurent fait"]},
+ {inf:"partir", it:"partire", forms:["je fus parti","tu fus parti","il fut parti","nous fûmes partis","vous fûtes partis","ils furent partis"]}]},
+c2u4:{title:"Plus-que-parfait du subjonctif", verbs:[
+ {inf:"écrire", it:"scrivere", forms:["que j'eusse écrit","que tu eusses écrit","qu'il eût écrit","que nous eussions écrit","que vous eussiez écrit","qu'ils eussent écrit"]},
+ {inf:"voir", it:"vedere", forms:["que j'eusse vu","que tu eusses vu","qu'il eût vu","que nous eussions vu","que vous eussiez vu","qu'ils eussent vu"]}]},
+c2u5:{title:"Verbi difficili", verbs:[
+ {inf:"s'asseoir", it:"sedersi", forms:["je m'assieds","tu t'assieds","il s'assied","nous nous asseyons","vous vous asseyez","ils s'asseyent"]},
+ {inf:"vaincre", it:"vincere", forms:["je vaincs","tu vaincs","il vainc","nous vainquons","vous vainquez","ils vainquent"]}]},
+c2u6:{title:"Ripasso finale", verbs:[
+ {inf:"donner", it:"dare", tense:"Présent", forms:["je donne","tu donnes","il donne","nous donnons","vous donnez","ils donnent"]},
+ {inf:"voir", it:"vedere", tense:"Passé simple", forms:["je vis","tu vis","il vit","nous vîmes","vous vîtes","ils virent"]}]}
+};
+
+const DB = [...DB_A, ...DB_B];
+DB.forEach(L=>L.units.forEach(u=>{ u.dialog = DIALOGS[u.id]; u.verbSet = VERBS[u.id]; }));
+
+/* ================= stato ================= */
+const SKEY="enavant_v1";
+let S = load();
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(SKEY)); if(s) return s; }catch(e){}
+  return {xp:0, streak:0, lastDay:"", done:{}, errors:[], curLevel:"A1"};
+}
+function save(){ try{ localStorage.setItem(SKEY, JSON.stringify(S)); }catch(e){} }
+function today(){ return new Date().toISOString().slice(0,10); }
+function touchStreak(){
+  const t=today();
+  if(S.lastDay===t) return;
+  const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  S.streak = (S.lastDay===y) ? S.streak+1 : 1;
+  S.lastDay=t; save();
+}
+
+/* ================= utilità ================= */
+const $=s=>document.querySelector(s);
+function esc(t){ return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function pick(a,n,excl){ const p=[...new Set(a.filter(x=>x!==excl && x!==undefined))]; return shuffle(p).slice(0,n); }
+function norm(t){
+  return t.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[¿¡?!.,;:'"«»()]/g,"")
+    .replace(/\s+/g," ").trim();
+}
+function stripMark(es){ return es.replace(/\*/g,""); }
+
+/* ================= voce francese (TTS) ================= */
+let VOICE=null;
+function frVoice(){
+  const vs=window.speechSynthesis?speechSynthesis.getVoices():[];
+  return vs.find(v=>v.lang==="fr-FR")||vs.find(v=>v.lang&&v.lang.indexOf("fr")===0)||null;
+}
+if(window.speechSynthesis){ speechSynthesis.onvoiceschanged=()=>{VOICE=frVoice();}; VOICE=frVoice(); }
+function speak(t){
+  if(!window.speechSynthesis||!t) return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t);
+    u.lang="fr-FR"; const v=VOICE||frVoice(); if(v) u.voice=v;
+    u.rate=0.85;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function speakCur(){ const e=P&&P.ex[P.i]; if(e&&e.speakText) speak(e.speakText); }
+function speakSay(){ const e=P&&P.ex[P.i]; if(e&&e.es) speak(e.es); }
+function speakTeach(i){ const e=P&&P.ex[P.i]; if(e&&e.items[i]) speak(e.items[i][0]); }
+function speakHist(i){ const e=P&&P.ex[P.i]; if(e&&e.history[i]) speak(e.history[i].es); }
+
+/* ================= suoni feedback ================= */
+let AC=null;
+function audio(){
+  if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AC=new C(); }
+  if(AC.state==="suspended") AC.resume();
+  return AC;
+}
+function tone(freq, t0, dur, type, vol){
+  const ac=audio(); if(!ac) return;
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.type=type; o.frequency.setValueAtTime(freq, ac.currentTime+t0);
+  g.gain.setValueAtTime(0.0001, ac.currentTime+t0);
+  g.gain.exponentialRampToValueAtTime(vol, ac.currentTime+t0+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime+t0+dur);
+  o.connect(g); g.connect(ac.destination);
+  o.start(ac.currentTime+t0); o.stop(ac.currentTime+t0+dur+0.05);
+}
+function sndOk(){   // due note ascendenti, brillanti
+  tone(660, 0,    0.12, "sine", 0.22);
+  tone(880, 0.09, 0.18, "sine", 0.22);
+}
+function sndKo(){   // nota bassa e discendente, morbida
+  tone(220, 0,    0.16, "triangle", 0.20);
+  tone(165, 0.12, 0.22, "triangle", 0.18);
+}
+function gapOf(es){ const m=es.match(/\*([^*]+)\*/); return m?m[1]:null; }
+function withGap(es){ return es.replace(/\*([^*]+)\*/,"_____"); }
+
+/* pool di distrattori per livello */
+function levelOf(unitId){ return DB.find(L=>L.units.some(u=>u.id===unitId)); }
+function vocabPool(level){ const out=[]; level.units.forEach(u=>u.vocab.forEach(v=>out.push(v))); return out; }
+function gapPool(level){ const out=[]; level.units.forEach(u=>u.phrases.forEach(p=>{const g=gapOf(p[0]); if(g) out.push(g);})); return out; }
+
+/* ================= generatore esercizi ================= */
+function chunk(a,n){ const out=[]; for(let i=0;i<a.length;i+=n) out.push(a.slice(i,i+n)); return out; }
+function buildLesson(unit, type){
+  const L = levelOf(unit.id);
+  const vp = vocabPool(L), gp = gapPool(L);
+  let ex=[];
+  if(type==="vocab"){
+    chunk(unit.vocab,4).forEach(ch=>{
+      ex.push({kind:"teach", title:"📚 Nuove parole", note:"Tocca ogni parola per sentirne la pronuncia 🔊. Memorizza suono e significato: subito dopo ti metterai alla prova.", items:ch});
+      shuffle(ch).forEach(v=>ex.push(mcVocab(v,vp,"es2it")));
+      shuffle(ch).slice(0,2).forEach(v=>ex.push(listenEx(v,vp)));
+      shuffle(ch).forEach(v=>ex.push(mcVocab(v,vp,"it2es")));
+    });
+  }
+  if(type==="phrases"){
+    ex.push({kind:"grammar", g:unit.grammar});
+    chunk(unit.phrases,4).forEach(ch=>{
+      ex.push({kind:"teach", title:"💬 Nuove frasi", note:"Tocca ogni frase per ascoltarla 🔊 e osserva la struttura prima di continuare.", items:ch.map(p=>[stripMark(p[0]),p[1]])});
+      shuffle(ch).forEach(p=>ex.push(mcGap(p,gp)));
+      shuffle(ch).slice(0,3).forEach(p=>ex.push(order(p)));
+    });
+  }
+  if(type==="writing"){
+    const vsel = shuffle(unit.vocab).slice(0,8);
+    const psel = shuffle(unit.phrases).slice(0,6);
+    ex.push({kind:"teach", title:"✍️ Ripassa prima di scrivere", note:"Rileggi queste parole (tocca per ascoltarle 🔊): dovrai scriverle in francese senza aiuti.", items:vsel});
+    vsel.forEach(v=>ex.push(typeVocab(v)));
+    ex.push({kind:"teach", title:"💬 Ripassa le frasi", note:"Ora completa le frasi scrivendo la parola mancante.", items:psel.map(p=>[stripMark(p[0]),p[1]])});
+    psel.forEach(p=>ex.push(typeGap(p)));
+  }
+  if(type==="conjug"){
+    const V=unit.verbSet;
+    ex.push({kind:"teach", title:"🔤 "+V.title, note:"Senza verbi non c'è frase: studia le tabelle di coniugazione, poi riconosci e scrivi le forme corrette.", items:[]});
+    V.verbs.forEach(v=>{
+      const pers=vbPersons(v);
+      ex.push({kind:"teach", title:"📖 "+v.inf+" · "+vbTense(v,V), note:v.inf+" = "+v.it+". Tocca ogni forma per ascoltarla 🔊, poi memorizzala: subito dopo ti verrà chiesta.", items:pers.map((p,i)=>[p, v.forms[i]])});
+      shuffle(pers.map((_,i)=>i)).slice(0,3).forEach(i=>ex.push(conjMCi(v,V,i)));
+    });
+    V.verbs.forEach(v=>{
+      const pers=vbPersons(v);
+      shuffle(pers.map((_,i)=>i)).slice(0,3).forEach(i=>ex.push(conjTypei(v,V,i)));
+    });
+  }
+  if(type==="dialog"){
+    const d=unit.dialog;
+    ex.push({kind:"teach", title:"🗣️ "+d.scene, note:"Partecipa alla conversazione: leggi ogni battuta e, quando tocca a te, scegli o componi la risposta giusta usando ciò che hai imparato in questa unità.", items:[]});
+    const hist=[];
+    d.turns.forEach(t=>{
+      const h=hist.slice();
+      if(t[0]==="T"){
+        ex.push({kind:"say", history:h, es:t[1], it:t[2]});
+        hist.push({who:"them", es:t[1]});
+      } else {
+        if(t[3]){
+          ex.push({kind:"mc", type:"Tocca a te", q:"Come rispondi?", sub:"Vuoi dire: «"+t[2]+"»", opts:shuffle([t[1],...t[3]]), ans:t[1], ansFull:t[1], speakAfter:t[1], history:h});
+        } else {
+          const words=t[1].replace(/([.!?])$/,"").split(" ");
+          ex.push({kind:"order", type:"Tocca a te", q:"Componi la tua risposta", sub:"Vuoi dire: «"+t[2]+"»", words:shuffle(words), target:words, ansFull:t[1], speakAfter:t[1], history:h});
+        }
+        hist.push({who:"you", es:t[1]});
+      }
+    });
+  }
+  if(type==="review"){
+    const all=[];
+    unit.vocab.forEach(v=>{ all.push(mcVocab(v,vp,"es2it")); all.push(mcVocab(v,vp,"it2es")); });
+    unit.phrases.forEach(p=>{ all.push(mcGap(p,gp)); all.push(order(p)); });
+    unit.vocab.forEach(v=>all.push(typeVocab(v)));
+    ex = shuffle(all).slice(0,9);
+    shuffle(unit.vocab).slice(0,2).forEach(v=>ex.push(listenEx(v,vp)));
+    // i verbi non mancano mai nel ripasso
+    if(unit.verbSet) unit.verbSet.verbs.forEach(v=>{ ex.push(conjRand(v,unit.verbSet)); ex.push(conjRand(v,unit.verbSet)); });
+    ex = shuffle(ex);
+  }
+  return ex;
+}
+function mcVocab(v,pool,dir){
+  const [es,it]=v;
+  if(dir==="es2it"){
+    const opts=shuffle([it, ...pick(pool.map(x=>x[1]),3,it)]);
+    return {kind:"mc", type:"Scegli la traduzione", q:es, sub:"Cosa significa in italiano?", opts, ans:it, ansFull:es+" = "+it, speakText:es, speakAfter:es};
+  }
+  const opts=shuffle([es, ...pick(pool.map(x=>x[0]),3,es)]);
+  return {kind:"mc", type:"Scegli la traduzione", q:it, sub:"Come si dice in francese?", opts, ans:es, ansFull:it+" = "+es, speakAfter:es};
+}
+function mcGap(p,gpool){
+  const [es,it]=p; const g=gapOf(es);
+  const opts=shuffle([g, ...pick(gpool,3,g)]);
+  return {kind:"mc", type:"Completa la frase", q:withGap(es), sub:"«"+it+"»", opts, ans:g, ansFull:stripMark(es), speakAfter:stripMark(es)};
+}
+function order(p){
+  const [es,it]=p;
+  const words=stripMark(es).replace(/([.!?])$/,"").split(" ");
+  return {kind:"order", type:"Riordina la frase", q:it, sub:"Componi la frase in francese", words:shuffle(words), target:words, ansFull:stripMark(es), speakAfter:stripMark(es)};
+}
+function typeVocab(v){
+  const [es,it]=v;
+  return {kind:"type", type:"Scrivi in francese", q:it, sub:"Scrivi la traduzione (accenti opzionali)", ans:es, ansFull:es, speakAfter:es};
+}
+function typeGap(p){
+  const [es,it]=p; const g=gapOf(es);
+  return {kind:"type", type:"Completa scrivendo", q:withGap(es), sub:"«"+it+"» — scrivi la parola mancante", ans:g, ansFull:stripMark(es), speakAfter:stripMark(es)};
+}
+function listenEx(v,pool){
+  const [fr,it]=v;
+  const opts=shuffle([fr, ...pick(pool.map(x=>x[0]),3,fr)]);
+  return {kind:"mc", audio:true, type:"Ascolto", q:"Che cosa senti?", sub:"Tocca l'altoparlante e scegli la parola giusta", opts, ans:fr, ansFull:fr+" = "+it, speakText:fr, speakAfter:fr};
+}
+/* --- coniugazione verbi --- */
+const PERSONS=["yo","tú","él/ella","nosotros/as","vosotros/as","ellos/ellas"];
+function vbPersons(v){ return v.persons||PERSONS; }
+function vbTense(v,V){ return v.tense||V.title; }
+function conjOpts(v,i,V){
+  const ans=v.forms[i];
+  let pool=[...new Set(v.forms.filter(f=>f!==ans))];
+  if(pool.length<3){
+    V.verbs.forEach(o=>{ if(o!==v) o.forms.forEach(f=>{ if(f!==ans) pool.push(f); }); });
+    pool=[...new Set(pool)];
+  }
+  return shuffle([ans, ...shuffle(pool).slice(0,3)]);
+}
+function conjMCi(v,V,i){
+  const pers=vbPersons(v);
+  return {kind:"mc", type:"Coniuga il verbo", q:pers[i]+" ____  ("+v.inf+")", sub:vbTense(v,V)+" · "+v.it, opts:conjOpts(v,i,V), ans:v.forms[i], ansFull:pers[i]+" "+v.forms[i], speakAfter:v.forms[i]};
+}
+function conjTypei(v,V,i){
+  const pers=vbPersons(v);
+  return {kind:"type", type:"Scrivi la coniugazione", q:v.inf+" → "+pers[i], sub:vbTense(v,V)+" · "+v.it+" (accenti opzionali)", ans:v.forms[i], ansFull:pers[i]+" "+v.forms[i], speakAfter:v.forms[i]};
+}
+function conjRand(v,V){
+  const i=Math.floor(Math.random()*vbPersons(v).length);
+  return Math.random()<0.5 ? conjMCi(v,V,i) : conjTypei(v,V,i);
+}
+
+/* ================= navigazione ================= */
+const LTYPES=[
+  {id:"vocab", name:"Vocabolario", ic:"🃏", bg:"#FFF1E8", desc:"16 esercizi di lessico"},
+  {id:"phrases", name:"Frasi e grammatica", ic:"🧩", bg:"#EFF6FD", desc:"Completa e riordina"},
+  {id:"conjug", name:"Coniugazione", ic:"🔤", bg:"#E8F0FE", desc:"Verbi e tempi verbali"},
+  {id:"writing", name:"Scrittura", ic:"✍️", bg:"#F2ECFB", desc:"Traduci digitando"},
+  {id:"dialog", name:"Conversazione", ic:"🗣️", bg:"#FFF8E1", desc:"Dialogo interattivo"},
+  {id:"review", name:"Ripasso", ic:"🔁", bg:"#E7F6EE", desc:"Mix di 15 esercizi"}
+];
+let view={name:"home"};
+function go(v){ view=v; render(); window.scrollTo(0,0); }
+
+/* ---- percorso vincolato ---- */
+function allLessonKeys(){ const out=[]; DB.forEach(L=>L.units.forEach(u=>LTYPES.forEach(t=>out.push(u.id+"_"+t.id)))); return out; }
+function isUnlockedKey(key){ const arr=allLessonKeys(); const i=arr.indexOf(key); return i<=0 || (arr[i-1] in S.done); }
+function unitUnlocked(u){ return isUnlockedKey(u.id+"_"+LTYPES[0].id); }
+function nextKey(){ return allLessonKeys().find(k=>!(k in S.done))||null; }
+function splitKey(k){ const i=k.lastIndexOf("_"); return [k.slice(0,i), k.slice(i+1)]; }
+function resumeNext(){ const k=nextKey(); if(!k){ toast("Hai completato tutto il percorso 🏆"); return; } const [uid,type]=splitKey(k); startLesson(uid,type); }
+function toast(msg){
+  let t=document.getElementById("toast");
+  if(!t){ t=document.createElement("div"); t.id="toast"; document.body.appendChild(t); }
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+function levelPct(L){
+  const tot=L.units.length*LTYPES.length;
+  let d=0; L.units.forEach(u=>LTYPES.forEach(t=>{ if((u.id+"_"+t.id) in S.done) d++; }));
+  return Math.round(100*d/tot);
+}
+function unitPct(u){
+  let d=0; LTYPES.forEach(t=>{ if((u.id+"_"+t.id) in S.done) d++; });
+  return Math.round(100*d/LTYPES.length);
+}
+function ring(pct){
+  const r=15, c=2*Math.PI*r, off=c*(1-pct/100);
+  return `<svg class="ring" viewBox="0 0 38 38"><circle cx="19" cy="19" r="${r}" fill="none" stroke="#EEE9E2" stroke-width="5"/><circle cx="19" cy="19" r="${r}" fill="none" stroke="${pct>=100?'#2FA36B':'#2563EB'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 19 19)"/><text x="19" y="23" text-anchor="middle" font-size="10.5" font-weight="800" fill="#26303B">${pct>=100?'✓':pct+'%'}</text></svg>`;
+}
+const LCOLORS={A1:"#2FA36B",A2:"#4CAF50",B1:"#2D7DD2",B2:"#5C6BC0",C1:"#8E44AD",C2:"#26303B"};
+
+/* ================= render ================= */
+function render(){
+  const app=$("#app");
+  if(view.name==="home") return renderHome(app);
+  if(view.name==="unit") return renderUnit(app);
+  if(view.name==="play") return renderPlay(app);
+  if(view.name==="result") return renderResult(app);
+}
+
+function renderHome(app){
+  const nErr=S.errors.length;
+  let html=`<div class="screen">
+  <div class="top">
+    <div class="brand">En a<span>vant</span> !</div>
+    <div class="chips">
+      <div class="chip"><span class="ico">🔥</span>${S.streak}</div>
+      <div class="chip"><span class="ico">⭐</span>${S.xp} XP</div>
+    </div>
+  </div>
+  <div class="scroll">
+    <div class="hero">
+      <h2>Francese · A1 → C2</h2>
+      <p>Francese da zero, con la voce: ogni parola, frase e dialogo si ascolta. 36 unità in sequenza.</p>
+      <div class="cta" onclick="resumeNext()">▶ Riprendi il percorso</div>
+    </div>`;
+  if(nErr>0){
+    html+=`<div class="reviewbar" onclick="startErrorReview()">
+      <div class="ic">🩹</div>
+      <div style="flex:1"><b>Ripassa i tuoi errori</b><small>${nErr} eserciz${nErr===1?'io':'i'} da rivedere</small></div>
+      <span style="color:var(--orange-dark);font-weight:800">›</span></div>`;
+  }
+  DB.forEach(L=>{
+    html+=`<div class="lvlhead"><h3><span class="lvltag" style="background:${LCOLORS[L.id]}">${L.id}</span>${esc(L.name)}</h3><span class="pct">${levelPct(L)}%</span></div>
+    <div style="font-size:12.5px;color:var(--ink-soft);margin:-4px 2px 10px">${esc(L.desc)}</div>
+    <div class="units">`;
+    L.units.forEach(u=>{
+      const un=unitUnlocked(u);
+      html+=`<div class="unit ${un?'':'locked'}" onclick="${un?`go({name:'unit',uid:'${u.id}'})`:`toast('🔒 Completa prima le lezioni precedenti')`}">
+        <div class="em">${u.emoji}</div>
+        <div class="tt"><b>${esc(u.title)}</b><small>${u.vocab.length} parole · ${u.verbSet.verbs.length} verbi · ${u.phrases.length} frasi · 6 lezioni</small></div>
+        ${un?ring(unitPct(u)):'<div class="lockic">🔒</div>'}
+      </div>`;
+    });
+    html+=`</div>`;
+  });
+  html+=`<div style="text-align:center;color:var(--ink-soft);font-size:12px;margin-top:26px">Fatto con ❤️ · I progressi restano su questo dispositivo</div></div></div>`;
+  app.innerHTML=html;
+}
+
+function findUnit(uid){ for(const L of DB){ const u=L.units.find(x=>x.id===uid); if(u) return u; } }
+
+function renderUnit(app){
+  const u=findUnit(view.uid); const L=levelOf(u.id);
+  let html=`<div class="screen">
+  <div class="back" onclick="go({name:'home'})">‹ Percorso</div>
+  <div class="scroll">
+    <div class="uhead" style="padding:0">
+      <h2>${u.emoji} ${esc(u.title)}</h2>
+      <p><span class="lvltag" style="background:${LCOLORS[L.id]};min-width:30px;height:20px;font-size:11px">${L.id}</span>${u.vocab.length} parole · ${u.phrases.length} frasi</p>
+    </div>
+    <div class="gcard">
+      <h4>📖 Grammatica</h4>
+      <b class="title">${esc(u.grammar.title)}</b>
+      <div class="body">${u.grammar.body}</div>
+    </div>
+    <div class="lessons">`;
+  LTYPES.forEach(t=>{
+    const key=u.id+"_"+t.id, has=key in S.done, un=isUnlockedKey(key);
+    html+=`<div class="lesson ${un?'':'locked'}" onclick="${un?`startLesson('${u.id}','${t.id}')`:`toast('🔒 Completa prima la lezione precedente')`}">
+      <div class="ic" style="background:${t.bg}">${un?t.ic:'🔒'}</div>
+      <div class="tt"><b>${t.name}</b><small>${t.desc}</small></div>
+      <span class="badge ${has?'done':'todo'}">${has?'✓ '+S.done[key]+'%':(un?'Inizia':'Bloccata')}</span>
+    </div>`;
+  });
+  html+=`</div><div style="height:30px"></div></div></div>`;
+  app.innerHTML=html;
+}
+
+/* ================= player ================= */
+let P=null;
+function startLesson(uid,type){
+  const key=uid+"_"+type;
+  if(!isUnlockedKey(key)){ toast("🔒 Completa prima la lezione precedente"); return; }
+  const u=findUnit(uid);
+  P={uid, type, ex:buildLesson(u,type), i:0, ok:0, tot:0, sel:null, slots:[], checked:false, errList:[]};
+  P.tot=P.ex.filter(e=>e.kind!=="grammar"&&e.kind!=="teach"&&e.kind!=="say").length;
+  go({name:"play"});
+}
+function startErrorReview(){
+  if(!S.errors.length) return;
+  const ex=shuffle(S.errors).slice(0,15).map(e=>e.ex);
+  P={uid:null, type:"errors", ex, i:0, ok:0, tot:ex.length, sel:null, slots:[], checked:false, errList:[]};
+  go({name:"play"});
+}
+
+function bubbles(h){
+  if(!h || !h.length) return "";
+  return `<div class="chat">`+h.map((b,i)=>`<div class="bub ${b.who}" onclick="speakHist(${i})">${esc(b.es)}</div>`).join("")+`</div>`;
+}
+function renderPlay(app){
+  const e=P.ex[P.i];
+  const passive = e.kind==="grammar"||e.kind==="teach"||e.kind==="say";
+  const pct=Math.round(100*P.i/P.ex.length);
+  let inner="";
+  if(e.kind==="grammar"){
+    inner=`<div class="gintro"><h3>📖 ${esc(e.g.title)}</h3><div class="body">${e.g.body}</div></div>`;
+  }else if(e.kind==="teach"){
+    inner=`<div class="gintro"><h3>${e.title}</h3>
+      <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:12px;line-height:1.5">${esc(e.note)}</p>
+      ${e.items.map((it,i)=>`<div class="titem" onclick="speakTeach(${i})"><b>🔊 ${esc(it[0])}</b><span>${esc(it[1])}${it[2]?`<i class="hint">${esc(it[2])}</i>`:``}</span></div>`).join("")}
+    </div>`;
+  }else if(e.kind==="say"){
+    inner=`<div class="ptype">🗣️ Conversazione</div>${bubbles(e.history)}
+      <div class="chat"><div class="bub them cur" onclick="speakSay()">${esc(e.es)}<small>${esc(e.it)} · tocca per riascoltare 🔊</small></div></div>`;
+  }else{
+    inner=`${bubbles(e.history)}<div class="ptype">${esc(e.type)}</div><div class="pq">${esc(e.q)}</div><div class="psub">${esc(e.sub)}</div>${e.audio?`<div class="bigspk" onclick="speakCur()">🔊</div>`:(e.speakText?`<div class="spkrow"><div class="spk" onclick="speakCur()">🔊 Ascolta</div></div>`:``)}`;
+    if(e.kind==="mc"){
+      inner+=`<div class="opts">`+e.opts.map((o,idx)=>`<div class="opt" id="opt${idx}" onclick="selOpt(${idx})">${esc(o)}</div>`).join("")+`</div>`;
+    }
+    if(e.kind==="order"){
+      inner+=`<div class="slots" id="slots"></div><div class="pool" id="pool">`+
+        e.words.map((w,idx)=>`<div class="wchip" id="w${idx}" onclick="tapWord(${idx})">${esc(w)}</div>`).join("")+`</div>`;
+    }
+    if(e.kind==="type"){
+      inner+=`<input class="tinput" id="tin" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Scrivi qui…" oninput="typeChanged()">
+      <div class="accents">${["á","é","í","ó","ú","ñ","ü","¿","¡"].map(c=>`<div class="acc" onclick="addChar('${c}')">${c}</div>`).join("")}</div>`;
+    }
+  }
+  app.innerHTML=`<div class="screen">
+    <div class="pbarwrap"><div class="pquit" onclick="quitPlay()">✕</div><div class="pbar"><i style="width:${pct}%"></i></div>
+    <div style="font-size:12.5px;font-weight:800;color:var(--ink-soft)">${Math.min(P.i+(passive?0:1),P.ex.length)}/${P.ex.length}</div></div>
+    <div class="parea">${inner}</div>
+    <div class="foot">
+      <div class="fb" id="fb"></div>
+      <button class="btn" id="mainbtn" ${passive?"":"disabled"} onclick="mainAction()">${e.kind==="grammar"?"Ho capito, iniziamo":(passive?"Avanti":"Verifica")}</button>
+    </div>
+  </div>`;
+  if(e.kind==="type"){ setTimeout(()=>{ const t=$("#tin"); if(t) t.focus(); },100); }
+  if(e.kind==="say"){ setTimeout(()=>speak(e.es),300); }
+  if(e.audio){ setTimeout(()=>speak(e.speakText),300); }
+}
+
+function quitPlay(){
+  if(P.uid) go({name:"unit",uid:P.uid}); else go({name:"home"});
+}
+function selOpt(idx){
+  if(P.checked) return;
+  P.sel=idx;
+  document.querySelectorAll(".opt").forEach((o,i)=>o.classList.toggle("sel",i===idx));
+  $("#mainbtn").disabled=false;
+}
+function tapWord(idx){
+  if(P.checked) return;
+  const chip=$("#w"+idx);
+  const pos=P.slots.indexOf(idx);
+  if(pos>=0){ P.slots.splice(pos,1); chip.classList.remove("ghost"); }
+  else { P.slots.push(idx); chip.classList.add("ghost"); }
+  const e=P.ex[P.i];
+  $("#slots").innerHTML=P.slots.map(i=>`<div class="wchip inslot" onclick="tapWord(${i})">${esc(e.words[i])}</div>`).join("");
+  $("#mainbtn").disabled=P.slots.length!==e.words.length;
+}
+function typeChanged(){ $("#mainbtn").disabled = $("#tin").value.trim().length===0; }
+function addChar(c){ const t=$("#tin"); t.value+=c; t.focus(); typeChanged(); }
+
+function mainAction(){
+  const e=P.ex[P.i];
+  if(e.kind==="grammar"||e.kind==="teach"||e.kind==="say"){ P.i++; return advance(); }
+  if(!P.checked) return check();
+  P.i++; advance();
+}
+function advance(){
+  if(P.i>=P.ex.length) return finish();
+  P.checked=false; P.sel=null; P.slots=[];
+  render();
+}
+function check(){
+  const e=P.ex[P.i]; let ok=false, given="";
+  if(e.kind==="mc"){
+    given=e.opts[P.sel]; ok = given===e.ans;
+    document.querySelectorAll(".opt").forEach((o,i)=>{
+      if(e.opts[i]===e.ans) o.classList.add("ok");
+      else if(i===P.sel) o.classList.add("ko");
+      else o.classList.add("dim");
+    });
+  }
+  if(e.kind==="order"){
+    given=P.slots.map(i=>e.words[i]).join(" ");
+    ok = norm(given)===norm(e.target.join(" "));
+  }
+  if(e.kind==="type"){
+    given=$("#tin").value; ok = norm(given)===norm(e.ans);
+    $("#tin").style.borderColor = ok ? "var(--green)" : "var(--red)";
+  }
+  P.checked=true;
+  if(ok) sndOk(); else sndKo();
+  if(e.speakAfter) setTimeout(()=>speak(e.speakAfter),500);
+  if(ok){ P.ok++; S.xp+=10; touchStreak();
+    // se era nel ripasso errori, rimuovilo
+    S.errors = S.errors.filter(x=>x.key!==exKey(e));
+  } else {
+    P.errList.push(e);
+    if(!S.errors.some(x=>x.key===exKey(e))) S.errors.push({key:exKey(e), ex:e});
+    if(S.errors.length>60) S.errors=S.errors.slice(-60);
+  }
+  save();
+  const fb=$("#fb");
+  fb.className="fb show "+(ok?"ok":"ko");
+  fb.innerHTML = ok ? "✓ Esatto! +10 XP" : "✗ Non proprio.<small>Risposta corretta: "+esc(e.ansFull)+"</small>";
+  const b=$("#mainbtn");
+  b.textContent = P.i+1>=P.ex.length ? "Vedi risultato" : "Continua";
+  b.className = "btn "+(ok?"green":"");
+  b.disabled=false;
+}
+function exKey(e){ return e.kind+"|"+e.q+"|"+(e.ans||e.target&&e.target.join(" ")); }
+
+function finish(){
+  const pct = P.tot ? Math.round(100*P.ok/P.tot) : 0;
+  if(P.uid && P.type!=="errors"){
+    const k=P.uid+"_"+P.type;
+    if(!(k in S.done) || S.done[k]<pct) S.done[k]=pct;
+    save();
+  }
+  go({name:"result", pct, ok:P.ok, tot:P.tot, uid:P.uid, nerr:P.errList.length});
+}
+function renderResult(app){
+  const v=view;
+  const em = v.pct>=90?"🏆":v.pct>=70?"🎉":v.pct>=50?"💪":"📚";
+  const msg = v.pct>=90?"Excellent !":v.pct>=70?"Très bien !":v.pct>=50?"Continue comme ça !":"La pratica rende perfetti";
+  app.innerHTML=`<div class="screen"><div class="rescreen">
+    <div class="resbig">${em}</div>
+    <h2>${msg}</h2>
+    <p>Hai completato la lezione.</p>
+    <div class="resstats">
+      <div class="rstat"><b>${v.pct}%</b><small>Precisione</small></div>
+      <div class="rstat"><b>${v.ok}/${v.tot}</b><small>Corrette</small></div>
+      <div class="rstat"><b>+${v.ok*10}</b><small>XP</small></div>
+    </div>
+    ${v.nerr>0?`<p style="font-size:13.5px">${v.nerr} eserciz${v.nerr===1?'io':'i'} aggiunt${v.nerr===1?'o':'i'} al ripasso errori.</p>`:""}
+    <div style="width:100%;max-width:340px;margin-top:18px;display:flex;flex-direction:column;gap:10px">
+      <button class="btn" onclick="go(${v.uid?`{name:'unit',uid:'${v.uid}'}`:`{name:'home'}`})">Continua</button>
+      <button class="btn hollow" onclick="go({name:'home'})">Torna al percorso</button>
+    </div>
+  </div></div>`;
+}
+
+render();
+</script>
+</body>
+</html>
